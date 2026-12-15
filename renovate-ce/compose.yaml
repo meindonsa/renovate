@@ -1,0 +1,60 @@
+# Base commune. Le mode (VPS ou ngrok) est choisi par COMPOSE_FILE dans .env.
+services:
+  # Donne les volumes à l'utilisateur 12021, sous lequel tourne Renovate CE.
+  init-volumes:
+    image: busybox:1.37
+    command: chown 12021:12021 /db /logs
+    volumes:
+      - db:/db
+      - logs:/logs
+
+  renovate-ce:
+    image: ghcr.io/mend/renovate-ce:15.13.0
+    restart: unless-stopped
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+    environment:
+      # Licence Mend
+      MEND_RNV_ACCEPT_TOS: ${MEND_RNV_ACCEPT_TOS:?à renseigner dans .env}
+      MEND_RNV_LICENSE_KEY: ${MEND_RNV_LICENSE_KEY:?à renseigner dans .env}
+      # GitHub App
+      MEND_RNV_PLATFORM: github
+      MEND_RNV_GITHUB_APP_ID: ${GITHUB_APP_ID:?à renseigner dans .env}
+      MEND_RNV_GITHUB_APP_KEY: ${GITHUB_APP_KEY:?à renseigner dans .env}
+      MEND_RNV_WEBHOOK_SECRET: ${WEBHOOK_SECRET:?à renseigner dans .env}
+      # API d'administration (joignable seulement depuis la machine elle-même)
+      MEND_RNV_API_ENABLED: "true"
+      MEND_RNV_API_ENABLE_SYSTEM: "true"
+      MEND_RNV_API_ENABLE_JOBS: "true"
+      MEND_RNV_API_SERVER_SECRET: ${API_SECRET:?à renseigner dans .env}
+      # Planification : toutes les heures
+      MEND_RNV_CRON_JOB_SCHEDULER_ALL: "0 * * * *"
+      # Données conservées entre deux redémarrages
+      MEND_RNV_SQLITE_FILE_PATH: /db/renovate-ce.sqlite
+      MEND_RNV_LOG_HISTORY_DIR: /logs
+      MEND_RNV_LOG_HISTORY_TTL_DAYS: "30"
+      # Moteur Renovate
+      RENOVATE_DRY_RUN: ${RENOVATE_DRY_RUN-full}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - ./config.js:/usr/src/app/config.js:ro
+      - db:/db
+      - logs:/logs
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  # Seule porte d'entrée depuis Internet : ne laisse passer que /webhook.
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ":80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+
+volumes:
+  db:
+  logs:
+  caddy-data:

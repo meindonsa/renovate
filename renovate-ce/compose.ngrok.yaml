@@ -1,0 +1,12 @@
+# Local : ngrok relie son adresse publique à Caddy.
+services:
+  ngrok:
+    image: ngrok/ngrok:3
+    restart: unless-stopped
+    depends_on:
+      - caddy
+    command: http --url=https://${NGROK_DOMAIN:?à renseigner dans .env} http://caddy:80
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:?à renseigner dans .env}
+    ports:
+      - "127.0.0.1:4040:4040"

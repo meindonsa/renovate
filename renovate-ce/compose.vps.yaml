@@ -1,0 +1,8 @@
+# VPS : Caddy est exposé sur Internet et obtient seul le certificat HTTPS.
+services:
+  caddy:
+    environment:
+      SITE_ADDRESS: ${DOMAIN:?à renseigner dans .env}
+    ports:
+      - "80:80"
+      - "443:443"
