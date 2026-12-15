@@ -1,0 +1,6 @@
+services:
+  renovate:
+    image: renovate/renovate:45
+    env_file: .env
+    volumes:
+      - ./config.js:/usr/src/app/config.js:ro

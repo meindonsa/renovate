@@ -1,0 +1,1951 @@
+ INFO: Renovate started
+       "renovateVersion": "45.35.4"
+DEBUG: Using RE2 regex engine
+DEBUG: Parsing configs
+DEBUG: Checking for config file in config.js
+DEBUG: No additional config file found specified - skipping
+DEBUG: File config
+       "config": {
+         "platform": "github",
+         "repositories": ["meindonsa/toolbox-config"],
+         "dryRun": "full"
+       }
+DEBUG: Additional file config
+       "config": {}
+DEBUG: CLI config
+       "config": {"onboarding": false, "requireConfig": "optional"}
+DEBUG: Env config
+       "config": {"hostRules": [], "platform": "github", "token": "***********"}
+DEBUG: Resolved global extends
+       "config": undefined
+DEBUG: Combined config
+       "config": {
+         "platform": "github",
+         "repositories": ["meindonsa/toolbox-config"],
+         "dryRun": "full",
+         "hostRules": [],
+         "token": "***********",
+         "onboarding": false,
+         "requireConfig": "optional"
+       }
+DEBUG: Enabling forkProcessing while in non-autodiscover mode
+DEBUG: Enabling onboardingNoDeps while in non-autodiscover mode
+DEBUG: Found valid git version: 2.56.1
+DEBUG: Containerbase image version is compatible
+       "version": "15.1.34"
+DEBUG: Setting global hostRules
+DEBUG: Using default github endpoint: https://api.github.com/
+DEBUG: hostRules: authentication already set for api.github.com
+DEBUG: Using queue: host=api.github.com, concurrency=16
+DEBUG: GET https://api.github.com/user/emails = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=403 retryCount=0, duration=432)
+DEBUG: Cannot read user/emails endpoint on GitHub to retrieve gitAuthor
+DEBUG: Platform config
+       "platformConfig": {
+         "host": {"type": "github", "apiUrl": {}},
+         "isGHApp": false,
+         "userDetails": {
+           "username": "meindonsa",
+           "name": null,
+           "id": 58621389,
+           "email": null
+         },
+         "userEmail": null
+       },
+       "renovateUsername": "meindonsa"
+ WARN: Using the default gitAuthor email address, renovate@whitesourcesoftware.com, is not recommended on GitHub.com, as this corresponds to a user owned by Mend and used by users of the forking-renovate[bot] GitHub App. For security and authenticity reasons, Mend enables "Vigilant Mode" on this account to visibly flag unsigned commits. As an account you do not control, you will not be able to sign commits. If you are comfortable with the `Unverified` signatures on each commit, no work is needed. Otherwise, it is recommended to migrate to a user account you own
+       "documentationUrl": "https://github.com/renovatebot/renovate/discussions/39309"
+DEBUG: Adding token authentication for api.github.com (hostType=github) to hostRules
+DEBUG: Using baseDir: /tmp/renovate
+DEBUG: Using cacheDir: /tmp/renovate/cache
+DEBUG: Using containerbaseDir: /tmp/renovate/cache/containerbase
+DEBUG: Initializing Renovate internal cache into /tmp/renovate/cache/renovate/renovate-cache-v1
+DEBUG: Commits limit = null
+DEBUG: Setting global hostRules
+DEBUG: Adding token authentication for api.github.com (hostType=github) to hostRules
+DEBUG: validatePresets()
+DEBUG: Reinitializing hostRules for repo
+DEBUG: Clearing hostRules
+DEBUG: Adding token authentication for api.github.com (hostType=github) to hostRules
+ INFO: Repository started (repository=meindonsa/toolbox-config)
+       "renovateVersion": "45.35.4"
+DEBUG: Using localDir: /tmp/renovate/repos/github/meindonsa/toolbox-config (repository=meindonsa/toolbox-config)
+DEBUG: PackageFiles.clear() - Package files deleted (repository=meindonsa/toolbox-config)
+DEBUG: initRepo("meindonsa/toolbox-config") (repository=meindonsa/toolbox-config)
+DEBUG: hostRules: authentication already set for api.github.com (repository=meindonsa/toolbox-config)
+DEBUG: Using queue: host=api.github.com, concurrency=16 (repository=meindonsa/toolbox-config)
+DEBUG: meindonsa/toolbox-config default branch = master (repository=meindonsa/toolbox-config)
+DEBUG: Issues cache: Adding 0 issues to reconcile queue (repository=meindonsa/toolbox-config)
+DEBUG: Using personal access token for git init (repository=meindonsa/toolbox-config)
+DEBUG: fetchBranchCommits(): url=https://**redacted**@github.com/meindonsa/toolbox-config.git (repository=meindonsa/toolbox-config)
+DEBUG: Resetting npmrc (repository=meindonsa/toolbox-config)
+DEBUG: Resetting npmrc (repository=meindonsa/toolbox-config)
+DEBUG: checkOnboarding() (repository=meindonsa/toolbox-config)
+DEBUG: isOnboarded() (repository=meindonsa/toolbox-config)
+DEBUG: Repo is onboarded (repository=meindonsa/toolbox-config)
+DEBUG: syncGit(): Initializing git repository into /tmp/renovate/repos/github/meindonsa/toolbox-config (repository=meindonsa/toolbox-config)
+DEBUG: Performing blobless clone (repository=meindonsa/toolbox-config)
+DEBUG: git clone completed (repository=meindonsa/toolbox-config)
+       "durationMs": 4113
+DEBUG: latest repository commit (repository=meindonsa/toolbox-config)
+       "latestCommit": {
+         "hash": "d8163502bf94ce025d834b6d120ebd43554ae3ff",
+         "date": "2026-06-21T12:17:36+01:00",
+         "message": "feat: Update app version to 2.0.1",
+         "refs": "HEAD -> master, tag: v.2.0.1, origin/master, origin/HEAD",
+         "body": "",
+         "author_name": "borisaxel",
+         "author_email": "boris.ebaneth@ossas-it.com"
+       }
+DEBUG: Current branch SHA: d8163502bf94ce025d834b6d120ebd43554ae3ff (repository=meindonsa/toolbox-config)
+DEBUG: No renovate config file found (repository=meindonsa/toolbox-config)
+DEBUG: migrateAndValidate() (repository=meindonsa/toolbox-config)
+DEBUG: No config migration necessary (repository=meindonsa/toolbox-config)
+DEBUG: Resolved shallow config, without merging internal presets (repository=meindonsa/toolbox-config)
+       "renovateVersion": "45.35.4",
+       "config": {},
+       "visitedPresets": {"merged": [], "unmerged": []}
+DEBUG: Found repo ignorePaths (repository=meindonsa/toolbox-config)
+       "ignorePaths": ["**/node_modules/**", "**/bower_components/**"]
+DEBUG: GET https://api.github.com/repos/meindonsa/toolbox-config/dependabot/alerts?state=open&direction=asc&per_page=100 = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=403 retryCount=0, duration=1004) (repository=meindonsa/toolbox-config)
+DEBUG: Error retrieving vulnerability alerts (repository=meindonsa/toolbox-config)
+       "err": {
+         "name": "HTTPError",
+         "code": "ERR_NON_2XX_3XX_RESPONSE",
+         "timings": {
+           "start": 1797333166626,
+           "socket": 1797333166626,
+           "lookup": 1797333166627,
+           "connect": 1797333166830,
+           "secureConnect": 1797333167034,
+           "upload": 1797333167035,
+           "response": 1797333167629,
+           "end": 1797333167630,
+           "phases": {
+             "wait": 0,
+             "dns": 1,
+             "tcp": 203,
+             "tls": 204,
+             "request": 1,
+             "firstByte": 594,
+             "download": 1,
+             "total": 1004
+           }
+         },
+         "options": {
+           "headers": {
+             "user-agent": "Renovate/45.35.4 (https://github.com/renovatebot/renovate)",
+             "accept": "application/vnd.github+json, application/vnd.github.v3+json",
+             "authorization": "***********",
+             "accept-encoding": "gzip, deflate, br, zstd"
+           },
+           "url": "https://api.github.com/repos/meindonsa/toolbox-config/dependabot/alerts?state=open&direction=asc&per_page=100",
+           "hostType": "github",
+           "username": "",
+           "password": "",
+           "method": "GET",
+           "http2": false
+         },
+         "message": "Request failed with status code 403 (Forbidden): GET https://api.github.com/repos/meindonsa/toolbox-config/dependabot/alerts?state=open&direction=asc&per_page=100",
+         "response": {
+           "statusCode": 403,
+           "statusMessage": "Forbidden",
+           "body": {
+             "message": "Resource not accessible by personal access token",
+             "documentation_url": "https://docs.github.com/rest/dependabot/alerts#list-dependabot-alerts-for-a-repository",
+             "status": "403"
+           },
+           "headers": {
+             "date": "Tue, 15 Dec 2026 11:12:47 GMT",
+             "content-type": "application/json; charset=utf-8",
+             "github-authentication-token-expiration": "2027-01-14 09:41:10 UTC",
+             "x-github-media-type": "github.v3; format=json",
+             "x-accepted-github-permissions": "vulnerability_alerts=read",
+             "x-github-api-version-selected": "2022-11-28",
+             "access-control-expose-headers": "ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning",
+             "access-control-allow-origin": "*",
+             "strict-transport-security": "max-age=31536000; includeSubdomains; preload",
+             "x-frame-options": "deny",
+             "x-content-type-options": "nosniff",
+             "x-xss-protection": "0",
+             "referrer-policy": "origin-when-cross-origin, strict-origin-when-cross-origin",
+             "content-security-policy": "default-src 'none'",
+             "vary": "Accept-Encoding, Accept, X-Requested-With",
+             "transfer-encoding": "chunked",
+             "server": "github.com",
+             "x-ratelimit-limit": "5000",
+             "x-ratelimit-remaining": "4990",
+             "x-ratelimit-reset": "1797335739",
+             "x-ratelimit-used": "10",
+             "x-ratelimit-resource": "core",
+             "x-github-request-id": "A54C:FCB83:6E62BF7:A6993F1:6B2120AE",
+             "x-github-edge-region": "fra"
+           },
+           "httpVersion": "1.1",
+           "retryCount": 0
+         }
+       }
+       HTTPError: Request failed with status code 403 (Forbidden): GET https://**redacted**@16.2.0/node_modules/got/dist/source/as-promise/index.js:143:46
+           at Request.<anonymous> (file:///usr/local/renovate/node_modules/.pnpm/got@16.2.0/node_modules/got/dist/source/as-promise/index.js:147:19)
+           at Request.wrapper (node:events:639:12)
+           at Request.emit (node:events:514:20)
+           at Request.emit (node:domain:473:12)
+           at Request._onResponseBase (file:///usr/local/renovate/node_modules/.pnpm/got@16.2.0/node_modules/got/dist/source/core/index.js:1272:22)
+           at processTicksAndRejections (node:internal/process/task_queues:104:5)
+           at Request._onResponse (file:///usr/local/renovate/node_modules/.pnpm/got@16.2.0/node_modules/got/dist/source/core/index.js:1348:13)
+ WARN: Cannot access vulnerability alerts. Please ensure permissions have been granted. (repository=meindonsa/toolbox-config)
+       "url": "https://docs.renovatebot.com/configuration-options/#vulnerabilityalerts"
+DEBUG: No vulnerability alerts found (repository=meindonsa/toolbox-config)
+DEBUG: No vulnerability alerts found (repository=meindonsa/toolbox-config)
+DEBUG: No baseBranches (repository=meindonsa/toolbox-config)
+DEBUG: extract() (repository=meindonsa/toolbox-config)
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config)
+DEBUG: latest commit (repository=meindonsa/toolbox-config)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: Using file pattern: **/build.xml for manager ant (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)tasks/[^/]+\.ya?ml$/ for manager ansible (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)(galaxy|requirements)(\.ansible)?\.ya?ml$/ for manager ansible-galaxy (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)apm\.ya?ml$/ for manager apm (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.tool-versions$/ for manager asdf (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/).azuredevops/.+\.ya?ml$/ for manager azure-pipelines (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /azure.*pipelines?.*\.ya?ml$/ for manager azure-pipelines (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)batect(-bundle)?\.ya?ml$/ for manager batect (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)batect$/ for manager batect-wrapper (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)WORKSPACE(|\.bazel|\.bzlmod)$/ for manager bazel (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.WORKSPACE\.bazel$/ for manager bazel (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.bzl$/ for manager bazel (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/|\.)MODULE\.bazel$/ for manager bazel-module (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.bazelversion$/ for manager bazelisk (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.bicep$/ for manager bicep (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/*-pipelines.yml for manager bitbucket-pipelines (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)bitrise\.ya?ml$/ for manager bitrise (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /buildkite\.ya?ml/ for manager buildkite (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.buildkite/.+\.ya?ml$/ for manager buildkite (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)project\.toml$/ for manager buildpacks (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)bun\.lockb?$/ for manager bun (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)package\.json$/ for manager bun (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.bun-version$/ for manager bun-version (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)Gemfile$/ for manager bundler (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.cake$/ for manager cake (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)Cargo\.toml$/ for manager cargo (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.circleci/.+\.ya?ml$/ for manager circleci (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)cloudbuild\.ya?ml/ for manager cloudbuild (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)Podfile$/ for manager cocoapods (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)([\w-]*)composer\.json$/ for manager composer (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)conanfile\.(txt|py)$/ for manager conan (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.copier-answers(\..+)?\.ya?ml/ for manager copier (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)cpanfile$/ for manager cpanfile (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /^\.crow(?:/[^/]+)?\.ya?ml$/ for manager crow (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)deno\.lock$/ for manager deno (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)deno\.(json|jsonc)$/ for manager deno (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)(?:deps|bb)\.edn$/ for manager deps-edn (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)devbox\.json$/ for manager devbox (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /^.devcontainer/devcontainer.json$/ for manager devcontainer (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /^.devcontainer.json$/ for manager devcontainer (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /^.devcontainer/[^/]+/devcontainer.json$/ for manager devcontainer (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)(?:docker-)?compose[^/]*\.ya?ml$/ for manager docker-compose (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/|\.)([Dd]ocker|[Cc]ontainer)file$/ for manager dockerfile (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)([Dd]ocker|[Cc]ontainer)file[^/]*$/ for manager dockerfile (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.drone\.yml$/ for manager droneci (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)elm\.json$/ for manager elm (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)fleet\.ya?ml/ for manager fleet (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(?:^|/)gotk-components\.ya?ml$/ for manager flux (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.fvm/fvm_config\.json$/ for manager fvm (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.fvmrc$/ for manager fvm (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.gemspec$/ for manager gemspec (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.gitmodules$/ for manager git-submodules (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)(workflow-templates|\.(?:github|gitea|forgejo)/(?:workflows|actions))/.+\.ya?ml$/ for manager github-actions (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)action\.ya?ml$/ for manager github-actions (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.gitlab-ci\.ya?ml$/ for manager gitlabci (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.gitlab-ci\.ya?ml$/ for manager gitlabci-include (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)gleam.toml$/ for manager gleam (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)go\.mod$/ for manager gomod (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.gradle(\.kts)?$/ for manager gradle (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)gradle\.properties$/ for manager gradle (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)gradle/.+\.toml$/ for manager gradle (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)buildSrc/.+\.kt$/ for manager gradle (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.versions\.toml$/ for manager gradle (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)versions.props$/ for manager gradle (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)versions.lock$/ for manager gradle (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)gradle/wrapper/gradle-wrapper\.properties$/ for manager gradle-wrapper (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.cabal$/ for manager haskell-cabal (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)requirements\.ya?ml$/ for manager helm-requirements (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)values\.ya?ml$/ for manager helm-values (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)helmfile\.ya?ml(?:\.gotmpl)?$/ for manager helmfile (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)helmfile\.d/.+\.ya?ml(?:\.gotmpl)?$/ for manager helmfile (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)Chart\.ya?ml$/ for manager helmv3 (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)bin/hermit$/ for manager hermit (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)manifest\.json$/ for manager homeassistant-manifest (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /^Formula/\w*/?[^/]+[.]rb$/ for manager homebrew (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.html?$/ for manager html (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)plugins\.(txt|ya?ml)$/ for manager jenkins (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)jsonnetfile\.json$/ for manager jsonnet-bundler (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)(Julia)?Project\.toml$/ for manager julia (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /^.+\.main\.kts$/ for manager kotlin-script (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)kustomization\.ya?ml$/ for manager kustomize (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)project\.clj$/ for manager leiningen (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/|\.)pom\.xml$/ for manager maven (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)pom\.template\.xml$/ for manager maven (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /^(((\.mvn)|(\.m2))/)?settings\.xml$/ for manager maven (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.mvn/extensions\.xml$/ for manager maven (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|\/).mvn/wrapper/maven-wrapper.properties$/ for manager maven-wrapper (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|\/)mvnw(.cmd)?$/ for manager maven-wrapper (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)package\.js$/ for manager meteor (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)Mintfile$/ for manager mint (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/.mise{,.*}.toml for manager mise (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/mise{,.*}.toml for manager mise (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/mise/config{,.*}.toml for manager mise (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/.mise/config{,.*}.toml for manager mise (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/.config/mise{,.*}.toml for manager mise (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/.config/mise/mise{,.*}.toml for manager mise (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/.config/mise/config{,.*}.toml for manager mise (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/.config/mise/conf.d/*.toml for manager mise (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/.rtx{,.*}.toml for manager mise (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)mix\.exs$/ for manager mix (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)flake\.nix$/ for manager nix (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.node-version$/ for manager nodenv (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)package\.json$/ for manager npm (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)pnpm-workspace\.yaml$/ for manager npm (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.yarnrc\.yml$/ for manager npm (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.(?:cs|fs|vb|sql)proj$/ for manager nuget (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.(?:props|targets)$/ for manager nuget (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)dotnet-tools\.json$/ for manager nuget (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)global\.json$/ for manager nuget (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.nvmrc$/ for manager nvm (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)src/main/features/.+\.json$/ for manager osgi (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)paket\.dependencies$/ for manager paket (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)pyproject\.toml$/ for manager pep621 (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)[\w-]*requirements([-._]\w+)?\.(txt|pip)$/ for manager pip_requirements (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)setup\.py$/ for manager pip_setup (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)Pipfile$/ for manager pipenv (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)pyproject\.toml$/ for manager pixi (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)pixi\.toml$/ for manager pixi (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)pyproject\.toml$/ for manager poetry (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.pre-commit-config\.ya?ml$/ for manager pre-commit (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/.prototools for manager proto (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)pubspec\.ya?ml$/ for manager pub (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)Puppetfile$/ for manager puppet (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)metadata\.json$/ for manager puppet (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.python-version$/ for manager pyenv (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /.+\.container$/ for manager quadlet (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /.+\.image$/ for manager quadlet (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /.+\.volume$/ for manager quadlet (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)rebar\.config$/ for manager rebar (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: renovate.json for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: renovate.jsonc for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: renovate.json5 for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: .github/renovate.json for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: .github/renovate.jsonc for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: .github/renovate.json5 for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: .gitlab/renovate.json for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: .gitlab/renovate.jsonc for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: .gitlab/renovate.json5 for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: .renovaterc for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: .renovaterc.json for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: .renovaterc.jsonc for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: .renovaterc.json5 for manager renovate-config (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.ruby-version$/ for manager ruby-version (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)runtime.txt$/ for manager runtime-version (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)rust-toolchain(\.toml)?$/ for manager rust-toolchain (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.sbt$/ for manager sbt (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /project/[^/]*\.scala$/ for manager sbt (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /project/build\.properties$/ for manager sbt (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)repositories$/ for manager sbt (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.scalafmt.conf$/ for manager scalafmt (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)setup\.cfg$/ for manager setup-cfg (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)smithy-build\.json$/ for manager smithy (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)Package\.swift/ for manager swift (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/*.tf for manager terraform (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/*.tofu for manager terraform (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.terraform-version$/ for manager terraform-version (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)terragrunt\.hcl$/ for manager terragrunt (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.terragrunt-version$/ for manager terragrunt-version (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.tflint\.hcl$/ for manager tflint-plugin (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /^\.travis\.ya?ml$/ for manager travis (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /\.typ$/ for manager typst (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/ProjectSettings/ProjectVersion.txt for manager unity3d (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)\.vela\.ya?ml$/ for manager velaci (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /(^|/)vendir\.yml$/ for manager vendir (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: /^\.woodpecker(?:/[^/]+)?\.ya?ml$/ for manager woodpecker (repository=meindonsa/toolbox-config)
+DEBUG: Using file pattern: **/project.yml for manager xcodegen (repository=meindonsa/toolbox-config)
+DEBUG: Matched 1 file(s) for manager maven (repository=meindonsa/toolbox-config)
+DEBUG: pre-commit is disabled (repository=meindonsa/toolbox-config)
+DEBUG: manager extract durations (ms) (repository=meindonsa/toolbox-config)
+       "managers": {"maven": 18, "pre-commit": 1}
+DEBUG: Found maven package files (repository=meindonsa/toolbox-config)
+DEBUG: Found 1 package file(s) (repository=meindonsa/toolbox-config)
+ INFO: Dependency extraction complete (repository=meindonsa/toolbox-config, baseBranch=master)
+       "stats": {
+         "managers": {"maven": {"fileCount": 1, "depCount": 10}},
+         "total": {"fileCount": 1, "depCount": 10}
+       }
+DEBUG: Looking up org.springframework.boot:spring-boot-starter-web in repository https://repo.spring.io/snapshot/ (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.springdoc:springdoc-openapi-starter-webmvc-ui in repository https://repo.spring.io/snapshot/ (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.springframework.boot:spring-boot-devtools in repository https://repo.spring.io/snapshot/ (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.projectlombok:lombok in repository https://repo.spring.io/snapshot/ (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.modelmapper:modelmapper in repository https://repo.spring.io/snapshot/ (repository=meindonsa/toolbox-config)
+DEBUG: hostRules: no authentication for repo.spring.io (repository=meindonsa/toolbox-config)
+DEBUG: Using queue: host=repo.spring.io, concurrency=16 (repository=meindonsa/toolbox-config)
+DEBUG: GET https://repo.spring.io/snapshot/org/springdoc/springdoc-openapi-starter-webmvc-ui/maven-metadata.xml = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=404 retryCount=0, duration=1388) (repository=meindonsa/toolbox-config)
+DEBUG: GET https://repo.spring.io/snapshot/org/modelmapper/modelmapper/maven-metadata.xml = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=404 retryCount=0, duration=1389) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.spring.io/snapshot/org/springframework/boot/spring-boot-starter-web/maven-metadata.xml (etag=c96da326549f256f4dc1172a6d3c264ed1bbf997, lastModified=Tue, 15 Dec 2026 11:02:48 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.spring.io/snapshot/org/springframework/boot/spring-boot-devtools/maven-metadata.xml (etag=c3b4250576f71ce78c6c212da9379cadba80a309, lastModified=Tue, 15 Dec 2026 11:02:32 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: GET https://repo.spring.io/snapshot/org/projectlombok/lombok/maven-metadata.xml = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=404 retryCount=0, duration=1425) (repository=meindonsa/toolbox-config)
+DEBUG: Found 279 new releases for org.springframework.boot:spring-boot-devtools in repository https://repo.spring.io/snapshot/ (repository=meindonsa/toolbox-config)
+DEBUG: Found 282 new releases for org.springframework.boot:spring-boot-starter-web in repository https://repo.spring.io/snapshot/ (repository=meindonsa/toolbox-config)
+DEBUG: Maven: error fetching versions for "org.projectlombok:lombok": not-found (repository=meindonsa/toolbox-config)
+DEBUG: Maven: error fetching versions for "org.modelmapper:modelmapper": not-found (repository=meindonsa/toolbox-config)
+DEBUG: Maven: error fetching versions for "org.springdoc:springdoc-openapi-starter-webmvc-ui": not-found (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.projectlombok:lombok in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.modelmapper:modelmapper in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.springdoc:springdoc-openapi-starter-webmvc-ui in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: hostRules: no authentication for repo.maven.apache.org (repository=meindonsa/toolbox-config)
+DEBUG: Using queue: host=repo.maven.apache.org, concurrency=16 (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.spring.io/snapshot/org/springframework/boot/spring-boot-starter-web/4.3.0-SNAPSHOT/maven-metadata.xml (etag=c5e7efe51964a0de4c86a565222016423568176d, lastModified=Tue, 15 Dec 2026 11:05:17 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.spring.io/snapshot/org/springframework/boot/spring-boot-devtools/4.3.0-SNAPSHOT/maven-metadata.xml (etag=2675c3517277e49ae327d173905ee8f1a5cdfdae, lastModified=Tue, 15 Dec 2026 11:04:45 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.spring.io/snapshot/org/springframework/boot/spring-boot-starter-web/4.3.0-SNAPSHOT/spring-boot-starter-web-4.3.0-20261215.110146-1.pom (etag=07a41f07d2e04b416ed48d43e9db8a536da6d530, lastModified=Tue, 15 Dec 2026 11:02:47 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Setting respectLatest=false for maven org.springframework.boot:spring-boot-starter-web (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.springframework.boot:spring-boot-starter-web in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.spring.io/snapshot/org/springframework/boot/spring-boot-devtools/4.3.0-SNAPSHOT/spring-boot-devtools-4.3.0-20261215.110146-1.pom (etag=350da4c6f862b261dd1015b5e387e6930213b5d2, lastModified=Tue, 15 Dec 2026 11:02:32 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/springdoc/springdoc-openapi-starter-webmvc-ui/maven-metadata.xml (etag=W/"cdf74aa1d21a69f51531c205dea077dd", lastModified=Sat, 12 Dec 2026 22:49:10 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Setting respectLatest=false for maven org.springframework.boot:spring-boot-devtools (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.springframework.boot:spring-boot-devtools in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: Found 56 new releases for org.springdoc:springdoc-openapi-starter-webmvc-ui in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/modelmapper/modelmapper/maven-metadata.xml (etag=W/"a9c5358a71f91a2fc34eba9458b8f492", lastModified=Thu, 22 Oct 2026 01:52:58 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Found 65 new releases for org.modelmapper:modelmapper in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/projectlombok/lombok/maven-metadata.xml (etag=W/"84affe0f9539e320fc6e98089638c289", lastModified=Tue, 01 Sep 2026 20:45:16 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-web/maven-metadata.xml (etag=W/"830a2479e9def0ba5cfbbf24542ea705", lastModified=Thu, 19 Nov 2026 18:35:20 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Found 60 new releases for org.projectlombok:lombok in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: Found 301 new releases for org.springframework.boot:spring-boot-starter-web in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/modelmapper/modelmapper/3.2.8/modelmapper-3.2.8.pom (etag=W/"b1103c8a4a92612e62347e523070c3e0", lastModified=Thu, 22 Oct 2026 01:52:05 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.48/lombok-1.18.48.pom (etag=W/"c1f141aa2a4f62d7dfbefc752f22f130", lastModified=Tue, 01 Sep 2026 20:40:56 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Setting respectLatest=false for maven org.projectlombok:lombok (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-web/4.2.0/spring-boot-starter-web-4.2.0.pom (etag=W/"29a82d209124586688d73aa5f36e0f28", lastModified=Thu, 19 Nov 2026 17:56:01 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Setting respectLatest=false for maven org.springframework.boot:spring-boot-starter-web (repository=meindonsa/toolbox-config)
+DEBUG: GET https://repo.spring.io/snapshot/org/projectlombok/lombok/1.18.36/lombok-1.18.36.pom = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=404 retryCount=0, duration=459) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/springdoc/springdoc-openapi-starter-webmvc-ui/3.3.0/springdoc-openapi-starter-webmvc-ui-3.3.0.pom (etag=W/"992f49c8d83e53d2e714e543272bb2bf", lastModified=Sat, 12 Dec 2026 22:45:21 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/modelmapper/modelmapper-parent/3.2.8/modelmapper-parent-3.2.8.pom (etag=W/"a1d15664e95fb0d74863d030b0a1e1ae", lastModified=Thu, 22 Oct 2026 01:52:05 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Rejected release (repository=meindonsa/toolbox-config)
+       "datasource": "maven",
+       "packageName": "org.projectlombok:lombok",
+       "registryUrl": "https://repo.spring.io/snapshot",
+       "version": "1.18.36",
+       "versionOrig": undefined
+DEBUG: Looking up jakarta.xml.bind:jakarta.xml.bind-api in repository https://repo.spring.io/snapshot/ (repository=meindonsa/toolbox-config)
+DEBUG: Setting respectLatest=false for maven org.modelmapper:modelmapper (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-web/4.0.6/spring-boot-starter-web-4.0.6.pom (etag=W/"8c946ae5823298f452619e70302e03f2", lastModified=Thu, 23 Apr 2026 15:18:43 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: GET https://repo.spring.io/snapshot/jakarta/xml/bind/jakarta.xml.bind-api/maven-metadata.xml = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=404 retryCount=0, duration=266) (repository=meindonsa/toolbox-config)
+DEBUG: GET https://repo.spring.io/snapshot/org/modelmapper/modelmapper/3.2.2/modelmapper-3.2.2.pom = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=404 retryCount=0, duration=253) (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.glassfish.jaxb:jaxb-runtime in repository https://repo.spring.io/snapshot/ (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/springdoc/springdoc-openapi/3.3.0/springdoc-openapi-3.3.0.pom (etag=W/"8297a30c0ae53c97e469e51ea58ad7a3", lastModified=Sat, 12 Dec 2026 22:45:21 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Rejected release (repository=meindonsa/toolbox-config)
+       "datasource": "maven",
+       "packageName": "org.modelmapper:modelmapper",
+       "registryUrl": "https://repo.spring.io/snapshot",
+       "version": "3.2.2",
+       "versionOrig": undefined
+DEBUG: Maven: error fetching versions for "jakarta.xml.bind:jakarta.xml.bind-api": not-found (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.springframework.boot:spring-boot-starter-test in repository https://repo.spring.io/snapshot/ (repository=meindonsa/toolbox-config)
+DEBUG: Looking up jakarta.xml.bind:jakarta.xml.bind-api in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-devtools/maven-metadata.xml (etag=W/"7a74e592c1f4496b7e9496e91eea5c4d", lastModified=Thu, 19 Nov 2026 18:34:57 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Setting respectLatest=false for maven org.springdoc:springdoc-openapi-starter-webmvc-ui (repository=meindonsa/toolbox-config)
+DEBUG: Found 276 new releases for org.springframework.boot:spring-boot-devtools in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: GET https://repo.spring.io/snapshot/org/glassfish/jaxb/jaxb-runtime/maven-metadata.xml = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=404 retryCount=0, duration=217) (repository=meindonsa/toolbox-config)
+DEBUG: Maven: error fetching versions for "org.glassfish.jaxb:jaxb-runtime": not-found (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.glassfish.jaxb:jaxb-runtime in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api/maven-metadata.xml (etag=W/"0049daeae2dda6f0cd946de9e78930c8", lastModified=Mon, 07 Dec 2026 14:13:35 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Found 19 new releases for jakarta.xml.bind:jakarta.xml.bind-api in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.spring.io/snapshot/org/springframework/boot/spring-boot-starter-test/maven-metadata.xml (etag=d4a7957c6a4f8788d3115eb584fae3051a9decd9, lastModified=Tue, 15 Dec 2026 11:02:47 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Found 282 new releases for org.springframework.boot:spring-boot-starter-test in repository https://repo.spring.io/snapshot/ (repository=meindonsa/toolbox-config)
+DEBUG: GET https://repo.spring.io/snapshot/org/springdoc/springdoc-openapi-starter-webmvc-ui/3.0.3/springdoc-openapi-starter-webmvc-ui-3.0.3.pom = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=404 retryCount=0, duration=216) (repository=meindonsa/toolbox-config)
+DEBUG: Rejected release (repository=meindonsa/toolbox-config)
+       "datasource": "maven",
+       "packageName": "org.springdoc:springdoc-openapi-starter-webmvc-ui",
+       "registryUrl": "https://repo.spring.io/snapshot",
+       "version": "3.0.3",
+       "versionOrig": undefined
+DEBUG: Rejected release (repository=meindonsa/toolbox-config)
+       "datasource": "maven",
+       "packageName": "org.projectlombok:lombok",
+       "registryUrl": "https://repo.spring.io/snapshot",
+       "version": "1.18.36",
+       "versionOrig": undefined
+DEBUG: Looking up org.apache.maven.plugins:maven-surefire-plugin in repository https://repo.spring.io/snapshot/ (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/maven-metadata.xml (etag=W/"a2f6761aca7e7c7b4b0f7be74eb797b9", lastModified=Fri, 11 Dec 2026 00:05:04 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api/4.0.6/jakarta.xml.bind-api-4.0.6.pom (etag=W/"bf00cb279f94ef02a95fda3cb423a87f", lastModified=Mon, 07 Dec 2026 14:11:40 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Found 46 new releases for org.glassfish.jaxb:jaxb-runtime in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-devtools/4.2.0/spring-boot-devtools-4.2.0.pom (etag=W/"d402edacd223676f8778482b655528f2", lastModified=Thu, 19 Nov 2026 17:55:46 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Setting respectLatest=false for maven org.springframework.boot:spring-boot-devtools (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.spring.io/snapshot/org/springframework/boot/spring-boot-starter-test/4.3.0-SNAPSHOT/maven-metadata.xml (etag=52c3b779231388c6a3510189d0f93e50a1635b63, lastModified=Tue, 15 Dec 2026 11:05:15 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: GET https://repo.spring.io/snapshot/org/apache/maven/plugins/maven-surefire-plugin/maven-metadata.xml = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=404 retryCount=0, duration=402) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/4.0.10/jaxb-runtime-4.0.10.pom (etag=W/"f0f3115edbb0b543c6bd44dbe27ff4d6", lastModified=Thu, 10 Dec 2026 23:58:26 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api-parent/4.0.6/jakarta.xml.bind-api-parent-4.0.6.pom (etag=W/"ded09ee0d79a43696fbc1fc1de016ced", lastModified=Mon, 07 Dec 2026 14:11:40 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Maven: error fetching versions for "org.apache.maven.plugins:maven-surefire-plugin": not-found (repository=meindonsa/toolbox-config)
+DEBUG: Looking up org.apache.maven.plugins:maven-surefire-plugin in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: Setting respectLatest=false for maven jakarta.xml.bind:jakarta.xml.bind-api (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-devtools/4.0.6/spring-boot-devtools-4.0.6.pom (etag=W/"f6e3421cf081bca5cc32ad8183f1053b", lastModified=Thu, 23 Apr 2026 15:18:43 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.spring.io/snapshot/org/springframework/boot/spring-boot-starter-test/4.3.0-SNAPSHOT/spring-boot-starter-test-4.3.0-20261215.110146-1.pom (etag=13387329cfb8be99137e3751072b15ebce57ef6e, lastModified=Tue, 15 Dec 2026 11:02:47 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: GET https://repo.spring.io/snapshot/jakarta/xml/bind/jakarta.xml.bind-api/4.0.0/jakarta.xml.bind-api-4.0.0.pom = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=404 retryCount=0, duration=315) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-surefire-plugin/maven-metadata.xml (etag=W/"6d8dee217a0d16bb0cbed79f4e2a77b2", lastModified=Sun, 13 Dec 2026 09:48:29 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime-parent/4.0.10/jaxb-runtime-parent-4.0.10.pom (etag=W/"ec705514bc99b410af508bf740382037", lastModified=Thu, 10 Dec 2026 23:58:26 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Setting respectLatest=false for maven org.springframework.boot:spring-boot-starter-test (repository=meindonsa/toolbox-config)
+DEBUG: Rejected release (repository=meindonsa/toolbox-config)
+       "datasource": "maven",
+       "packageName": "jakarta.xml.bind:jakarta.xml.bind-api",
+       "registryUrl": "https://repo.spring.io/snapshot",
+       "version": "4.0.0",
+       "versionOrig": undefined
+DEBUG: Looking up org.springframework.boot:spring-boot-starter-test in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: Found 74 new releases for org.apache.maven.plugins:maven-surefire-plugin in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-parent/4.0.10/jaxb-parent-4.0.10.pom (etag=W/"eca43d6b93bd69a03849f85a4640740b", lastModified=Thu, 10 Dec 2026 23:58:26 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Setting respectLatest=false for maven org.glassfish.jaxb:jaxb-runtime (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-test/maven-metadata.xml (etag=W/"d69f2016caece5552efc8ede73b1df5a", lastModified=Thu, 19 Nov 2026 18:35:24 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Found 301 new releases for org.springframework.boot:spring-boot-starter-test in repository https://repo.maven.apache.org/maven2/ (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-surefire-plugin/3.7.0/maven-surefire-plugin-3.7.0.pom (etag=W/"5c8475a4a5c4a3349c5c8d305fc4fc0a", lastModified=Thu, 10 Dec 2026 01:17:46 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: GET https://repo.spring.io/snapshot/org/glassfish/jaxb/jaxb-runtime/4.0.0/jaxb-runtime-4.0.0.pom = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=404 retryCount=0, duration=217) (repository=meindonsa/toolbox-config)
+DEBUG: Rejected release (repository=meindonsa/toolbox-config)
+       "datasource": "maven",
+       "packageName": "org.glassfish.jaxb:jaxb-runtime",
+       "registryUrl": "https://repo.spring.io/snapshot",
+       "version": "4.0.0",
+       "versionOrig": undefined
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-test/4.2.0/spring-boot-starter-test-4.2.0.pom (etag=W/"0386185d185482703b1efa07e0288303", lastModified=Thu, 19 Nov 2026 17:56:00 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Setting respectLatest=false for maven org.springframework.boot:spring-boot-starter-test (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire/3.7.0/surefire-3.7.0.pom (etag=W/"c55bea1e9c7e6c369ad537c11513cc5b", lastModified=Thu, 10 Dec 2026 01:17:03 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: Setting respectLatest=false for maven org.apache.maven.plugins:maven-surefire-plugin (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-test/4.0.6/spring-boot-starter-test-4.0.6.pom (etag=W/"0cf32bce74aac122ab9df4bac2024f6e", lastModified=Thu, 23 Apr 2026 15:18:43 GMT) (repository=meindonsa/toolbox-config)
+DEBUG: GET https://repo.spring.io/snapshot/org/apache/maven/plugins/maven-surefire-plugin/3.2.5/maven-surefire-plugin-3.2.5.pom = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=404 retryCount=0, duration=322) (repository=meindonsa/toolbox-config)
+DEBUG: Rejected release (repository=meindonsa/toolbox-config)
+       "datasource": "maven",
+       "packageName": "org.apache.maven.plugins:maven-surefire-plugin",
+       "registryUrl": "https://repo.spring.io/snapshot",
+       "version": "3.2.5",
+       "versionOrig": undefined
+DEBUG: PackageFiles.add() - Package file saved for base branch (repository=meindonsa/toolbox-config, baseBranch=master)
+DEBUG: Package releases lookups complete (repository=meindonsa/toolbox-config, baseBranch=master)
+DEBUG: LibYears: no currentVersionTimestamp for org.springdoc:springdoc-openapi-starter-webmvc-ui (repository=meindonsa/toolbox-config)
+DEBUG: LibYears: no currentVersionTimestamp for org.projectlombok:lombok (repository=meindonsa/toolbox-config)
+DEBUG: LibYears: no currentVersionTimestamp for org.modelmapper:modelmapper (repository=meindonsa/toolbox-config)
+DEBUG: LibYears: no currentVersionTimestamp for jakarta.xml.bind:jakarta.xml.bind-api (repository=meindonsa/toolbox-config)
+DEBUG: LibYears: no currentVersionTimestamp for org.glassfish.jaxb:jaxb-runtime (repository=meindonsa/toolbox-config)
+DEBUG: LibYears: no currentVersionTimestamp for org.apache.maven.plugins:maven-surefire-plugin (repository=meindonsa/toolbox-config)
+DEBUG: Repository libYears (repository=meindonsa/toolbox-config)
+       "libYears": {"managers": {"maven": 1.7269247209538308}, "total": 1.7269247209538308},
+       "dependencyStatus": {"outdated": 9, "total": 9}
+DEBUG: branchifyUpgrades (repository=meindonsa/toolbox-config)
+DEBUG: Using sharedVariableName=spring-boot.version as groupName for depName=org.springframework.boot:spring-boot-starter-web (repository=meindonsa/toolbox-config)
+DEBUG: Using sharedVariableName=swagger.version as groupName for depName=org.springdoc:springdoc-openapi-starter-webmvc-ui (repository=meindonsa/toolbox-config)
+DEBUG: Using sharedVariableName=spring-boot.version as groupName for depName=org.springframework.boot:spring-boot-devtools (repository=meindonsa/toolbox-config)
+DEBUG: Using sharedVariableName=lombok.version as groupName for depName=org.projectlombok:lombok (repository=meindonsa/toolbox-config)
+DEBUG: Using sharedVariableName=modelmapper.version as groupName for depName=org.modelmapper:modelmapper (repository=meindonsa/toolbox-config)
+DEBUG: Using sharedVariableName=jakarta.version as groupName for depName=jakarta.xml.bind:jakarta.xml.bind-api (repository=meindonsa/toolbox-config)
+DEBUG: Using sharedVariableName=jakarta.version as groupName for depName=org.glassfish.jaxb:jaxb-runtime (repository=meindonsa/toolbox-config)
+DEBUG: Using sharedVariableName=spring-boot.version as groupName for depName=org.springframework.boot:spring-boot-starter-test (repository=meindonsa/toolbox-config)
+DEBUG: Using sharedVariableName=lombok.version as groupName for depName=org.projectlombok:lombok (repository=meindonsa/toolbox-config)
+DEBUG: detectSemanticCommits() (repository=meindonsa/toolbox-config)
+DEBUG: getCommitMessages (repository=meindonsa/toolbox-config)
+DEBUG: semanticCommits: score=18 (repository=meindonsa/toolbox-config)
+DEBUG: semanticCommits: enabled (repository=meindonsa/toolbox-config)
+DEBUG: 10 flattened updates found: org.springframework.boot:spring-boot-starter-web, org.springdoc:springdoc-openapi-starter-webmvc-ui, org.springframework.boot:spring-boot-devtools, org.projectlombok:lombok, org.modelmapper:modelmapper, jakarta.xml.bind:jakarta.xml.bind-api, org.glassfish.jaxb:jaxb-runtime, org.springframework.boot:spring-boot-starter-test, org.projectlombok:lombok, org.apache.maven.plugins:maven-surefire-plugin (repository=meindonsa/toolbox-config)
+DEBUG: Returning 6 branch(es) (repository=meindonsa/toolbox-config)
+DEBUG: Branch is not pending, removing pending upgrades (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: Branch is not pending, removing pending upgrades (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: Branch is not pending, removing pending upgrades (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: Branch is not pending, removing pending upgrades (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Branch is not pending, removing pending upgrades (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: Branch is not pending, removing pending upgrades (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: config.repoIsOnboarded=true (repository=meindonsa/toolbox-config)
+DEBUG: packageFiles with updates (repository=meindonsa/toolbox-config, baseBranch=master)
+       "config": {
+         "maven": [
+           {
+             "datasource": "maven",
+             "packageFile": "pom.xml",
+             "deps": [
+               {
+                 "datasource": "maven",
+                 "depName": "org.springframework.boot:spring-boot-starter-web",
+                 "currentValue": "4.0.6",
+                 "fileReplacePosition": 888,
+                 "registryUrls": [
+                   "https://repo.spring.io/snapshot",
+                   "https://repo.maven.apache.org/maven2"
+                 ],
+                 "depType": "optional",
+                 "sharedVariableName": "spring-boot.version",
+                 "packageName": "org.springframework.boot:spring-boot-starter-web",
+                 "updates": [
+                   {
+                     "bucket": "non-major",
+                     "newVersion": "4.2.0",
+                     "newValue": "4.2.0",
+                     "releaseTimestamp": "2026-11-19T17:56:01.000Z",
+                     "newVersionAgeInDays": 25,
+                     "registryUrl": "https://repo.maven.apache.org/maven2",
+                     "newMajor": 4,
+                     "newMinor": 2,
+                     "newPatch": 0,
+                     "updateType": "minor",
+                     "isBreaking": false,
+                     "libYears": 0.5756417427701674,
+                     "branchName": "renovate/spring-boot.version"
+                   }
+                 ],
+                 "versioning": "maven",
+                 "warnings": [],
+                 "sourceUrl": "https://github.com/spring-projects/spring-boot",
+                 "homepage": "https://spring.io/projects/spring-boot",
+                 "packageScope": "org.springframework.boot",
+                 "respectLatest": false,
+                 "currentVersion": "4.0.6",
+                 "currentVersionTimestamp": "2026-04-23T15:18:43.000Z",
+                 "currentVersionAgeInDays": 235,
+                 "isSingleVersion": true,
+                 "fixedVersion": "4.0.6"
+               },
+               {
+                 "datasource": "maven",
+                 "depName": "org.springdoc:springdoc-openapi-starter-webmvc-ui",
+                 "currentValue": "3.0.3",
+                 "fileReplacePosition": 778,
+                 "registryUrls": [
+                   "https://repo.spring.io/snapshot",
+                   "https://repo.maven.apache.org/maven2"
+                 ],
+                 "depType": "compile",
+                 "sharedVariableName": "swagger.version",
+                 "packageName": "org.springdoc:springdoc-openapi-starter-webmvc-ui",
+                 "updates": [
+                   {
+                     "bucket": "non-major",
+                     "newVersion": "3.3.0",
+                     "newValue": "3.3.0",
+                     "releaseTimestamp": "2026-12-12T22:45:21.000Z",
+                     "newVersionAgeInDays": 2,
+                     "newMajor": 3,
+                     "newMinor": 3,
+                     "newPatch": 0,
+                     "updateType": "minor",
+                     "isBreaking": false,
+                     "branchName": "renovate/swagger.version"
+                   }
+                 ],
+                 "versioning": "maven",
+                 "warnings": [],
+                 "sourceUrl": "https://github.com/springdoc/springdoc-openapi",
+                 "registryUrl": "https://repo.maven.apache.org/maven2",
+                 "homepage": "https://springdoc.org/",
+                 "respectLatest": false,
+                 "currentVersion": "3.0.3",
+                 "isSingleVersion": true,
+                 "fixedVersion": "3.0.3"
+               },
+               {
+                 "datasource": "maven",
+                 "depName": "org.springframework.boot:spring-boot-devtools",
+                 "currentValue": "4.0.6",
+                 "fileReplacePosition": 888,
+                 "registryUrls": [
+                   "https://repo.spring.io/snapshot",
+                   "https://repo.maven.apache.org/maven2"
+                 ],
+                 "depType": "optional",
+                 "sharedVariableName": "spring-boot.version",
+                 "packageName": "org.springframework.boot:spring-boot-devtools",
+                 "updates": [
+                   {
+                     "bucket": "non-major",
+                     "newVersion": "4.2.0",
+                     "newValue": "4.2.0",
+                     "releaseTimestamp": "2026-11-19T17:55:46.000Z",
+                     "newVersionAgeInDays": 25,
+                     "registryUrl": "https://repo.maven.apache.org/maven2",
+                     "newMajor": 4,
+                     "newMinor": 2,
+                     "newPatch": 0,
+                     "updateType": "minor",
+                     "isBreaking": false,
+                     "libYears": 0.5756412671232877,
+                     "branchName": "renovate/spring-boot.version"
+                   }
+                 ],
+                 "versioning": "maven",
+                 "warnings": [],
+                 "sourceUrl": "https://github.com/spring-projects/spring-boot",
+                 "homepage": "https://spring.io/projects/spring-boot",
+                 "packageScope": "org.springframework.boot",
+                 "respectLatest": false,
+                 "currentVersion": "4.0.6",
+                 "currentVersionTimestamp": "2026-04-23T15:18:43.000Z",
+                 "currentVersionAgeInDays": 235,
+                 "isSingleVersion": true,
+                 "fixedVersion": "4.0.6"
+               },
+               {
+                 "datasource": "maven",
+                 "depName": "org.projectlombok:lombok",
+                 "currentValue": "1.18.36",
+                 "fileReplacePosition": 679,
+                 "registryUrls": [
+                   "https://repo.spring.io/snapshot",
+                   "https://repo.maven.apache.org/maven2"
+                 ],
+                 "depType": "optional",
+                 "sharedVariableName": "lombok.version",
+                 "packageName": "org.projectlombok:lombok",
+                 "updates": [
+                   {
+                     "bucket": "non-major",
+                     "newVersion": "1.18.48",
+                     "newValue": "1.18.48",
+                     "releaseTimestamp": "2026-09-01T20:40:56.000Z",
+                     "newVersionAgeInDays": 104,
+                     "newMajor": 1,
+                     "newMinor": 18,
+                     "newPatch": 48,
+                     "updateType": "patch",
+                     "isBreaking": false,
+                     "branchName": "renovate/lombok.version"
+                   }
+                 ],
+                 "versioning": "maven",
+                 "warnings": [],
+                 "sourceUrl": "https://github.com/projectlombok/lombok",
+                 "registryUrl": "https://repo.maven.apache.org/maven2",
+                 "homepage": "https://projectlombok.org",
+                 "packageScope": "org.projectlombok",
+                 "respectLatest": false,
+                 "currentVersion": "1.18.36",
+                 "isSingleVersion": true,
+                 "fixedVersion": "1.18.36"
+               },
+               {
+                 "datasource": "maven",
+                 "depName": "org.modelmapper:modelmapper",
+                 "currentValue": "3.2.2",
+                 "fileReplacePosition": 831,
+                 "registryUrls": [
+                   "https://repo.spring.io/snapshot",
+                   "https://repo.maven.apache.org/maven2"
+                 ],
+                 "depType": "optional",
+                 "sharedVariableName": "modelmapper.version",
+                 "packageName": "org.modelmapper:modelmapper",
+                 "updates": [
+                   {
+                     "bucket": "non-major",
+                     "newVersion": "3.2.8",
+                     "newValue": "3.2.8",
+                     "releaseTimestamp": "2026-10-22T01:52:05.000Z",
+                     "newVersionAgeInDays": 54,
+                     "newMajor": 3,
+                     "newMinor": 2,
+                     "newPatch": 8,
+                     "updateType": "patch",
+                     "isBreaking": false,
+                     "branchName": "renovate/modelmapper.version"
+                   }
+                 ],
+                 "versioning": "maven",
+                 "warnings": [],
+                 "sourceUrl": "https://github.com/modelmapper/modelmapper",
+                 "registryUrl": "https://repo.maven.apache.org/maven2",
+                 "homepage": "http://modelmapper.org",
+                 "respectLatest": false,
+                 "currentVersion": "3.2.2",
+                 "isSingleVersion": true,
+                 "fixedVersion": "3.2.2"
+               },
+               {
+                 "datasource": "maven",
+                 "depName": "jakarta.xml.bind:jakarta.xml.bind-api",
+                 "currentValue": "4.0.0",
+                 "fileReplacePosition": 729,
+                 "registryUrls": [
+                   "https://repo.spring.io/snapshot",
+                   "https://repo.maven.apache.org/maven2"
+                 ],
+                 "depType": "optional",
+                 "sharedVariableName": "jakarta.version",
+                 "packageName": "jakarta.xml.bind:jakarta.xml.bind-api",
+                 "updates": [
+                   {
+                     "bucket": "non-major",
+                     "newVersion": "4.0.6",
+                     "newValue": "4.0.6",
+                     "releaseTimestamp": "2026-12-07T14:11:40.000Z",
+                     "newVersionAgeInDays": 7,
+                     "newMajor": 4,
+                     "newMinor": 0,
+                     "newPatch": 6,
+                     "updateType": "patch",
+                     "isBreaking": false,
+                     "branchName": "renovate/jakarta.version"
+                   }
+                 ],
+                 "versioning": "maven",
+                 "warnings": [],
+                 "sourceUrl": "https://github.com/jakartaee/jaxb-api",
+                 "registryUrl": "https://repo.maven.apache.org/maven2",
+                 "respectLatest": false,
+                 "currentVersion": "4.0.0",
+                 "isSingleVersion": true,
+                 "fixedVersion": "4.0.0"
+               },
+               {
+                 "datasource": "maven",
+                 "depName": "org.glassfish.jaxb:jaxb-runtime",
+                 "currentValue": "4.0.0",
+                 "fileReplacePosition": 729,
+                 "registryUrls": [
+                   "https://repo.spring.io/snapshot",
+                   "https://repo.maven.apache.org/maven2"
+                 ],
+                 "depType": "optional",
+                 "sharedVariableName": "jakarta.version",
+                 "packageName": "org.glassfish.jaxb:jaxb-runtime",
+                 "updates": [
+                   {
+                     "bucket": "non-major",
+                     "newVersion": "4.0.10",
+                     "newValue": "4.0.10",
+                     "releaseTimestamp": "2026-12-10T23:58:26.000Z",
+                     "newVersionAgeInDays": 4,
+                     "newMajor": 4,
+                     "newMinor": 0,
+                     "newPatch": 10,
+                     "updateType": "patch",
+                     "isBreaking": false,
+                     "branchName": "renovate/jakarta.version"
+                   }
+                 ],
+                 "versioning": "maven",
+                 "warnings": [],
+                 "sourceUrl": "https://github.com/eclipse-ee4j/jaxb-ri",
+                 "registryUrl": "https://repo.maven.apache.org/maven2",
+                 "homepage": "https://eclipse-ee4j.github.io/jaxb-ri/",
+                 "packageScope": "org.glassfish.jaxb",
+                 "respectLatest": false,
+                 "currentVersion": "4.0.0",
+                 "isSingleVersion": true,
+                 "fixedVersion": "4.0.0"
+               },
+               {
+                 "datasource": "maven",
+                 "depName": "org.springframework.boot:spring-boot-starter-test",
+                 "currentValue": "4.0.6",
+                 "fileReplacePosition": 888,
+                 "registryUrls": [
+                   "https://repo.spring.io/snapshot",
+                   "https://repo.maven.apache.org/maven2"
+                 ],
+                 "depType": "test",
+                 "sharedVariableName": "spring-boot.version",
+                 "packageName": "org.springframework.boot:spring-boot-starter-test",
+                 "updates": [
+                   {
+                     "bucket": "non-major",
+                     "newVersion": "4.2.0",
+                     "newValue": "4.2.0",
+                     "releaseTimestamp": "2026-11-19T17:56:00.000Z",
+                     "newVersionAgeInDays": 25,
+                     "registryUrl": "https://repo.maven.apache.org/maven2",
+                     "newMajor": 4,
+                     "newMinor": 2,
+                     "newPatch": 0,
+                     "updateType": "minor",
+                     "isBreaking": false,
+                     "libYears": 0.5756417110603754,
+                     "branchName": "renovate/spring-boot.version"
+                   }
+                 ],
+                 "versioning": "maven",
+                 "warnings": [],
+                 "sourceUrl": "https://github.com/spring-projects/spring-boot",
+                 "homepage": "https://spring.io/projects/spring-boot",
+                 "packageScope": "org.springframework.boot",
+                 "respectLatest": false,
+                 "currentVersion": "4.0.6",
+                 "currentVersionTimestamp": "2026-04-23T15:18:43.000Z",
+                 "currentVersionAgeInDays": 235,
+                 "isSingleVersion": true,
+                 "fixedVersion": "4.0.6"
+               },
+               {
+                 "datasource": "maven",
+                 "depName": "org.projectlombok:lombok",
+                 "currentValue": "1.18.36",
+                 "fileReplacePosition": 679,
+                 "registryUrls": [
+                   "https://repo.spring.io/snapshot",
+                   "https://repo.maven.apache.org/maven2"
+                 ],
+                 "sharedVariableName": "lombok.version",
+                 "packageName": "org.projectlombok:lombok",
+                 "updates": [
+                   {
+                     "bucket": "non-major",
+                     "newVersion": "1.18.48",
+                     "newValue": "1.18.48",
+                     "releaseTimestamp": "2026-09-01T20:40:56.000Z",
+                     "newVersionAgeInDays": 104,
+                     "newMajor": 1,
+                     "newMinor": 18,
+                     "newPatch": 48,
+                     "updateType": "patch",
+                     "isBreaking": false,
+                     "branchName": "renovate/lombok.version"
+                   }
+                 ],
+                 "versioning": "maven",
+                 "warnings": [],
+                 "sourceUrl": "https://github.com/projectlombok/lombok",
+                 "registryUrl": "https://repo.maven.apache.org/maven2",
+                 "homepage": "https://projectlombok.org",
+                 "packageScope": "org.projectlombok",
+                 "respectLatest": false,
+                 "currentVersion": "1.18.36",
+                 "isSingleVersion": true,
+                 "fixedVersion": "1.18.36"
+               },
+               {
+                 "datasource": "maven",
+                 "depName": "org.apache.maven.plugins:maven-surefire-plugin",
+                 "currentValue": "3.2.5",
+                 "fileReplacePosition": 3888,
+                 "registryUrls": [
+                   "https://repo.spring.io/snapshot",
+                   "https://repo.maven.apache.org/maven2"
+                 ],
+                 "depType": "build",
+                 "packageName": "org.apache.maven.plugins:maven-surefire-plugin",
+                 "updates": [
+                   {
+                     "bucket": "non-major",
+                     "newVersion": "3.7.0",
+                     "newValue": "3.7.0",
+                     "releaseTimestamp": "2026-12-10T01:17:46.000Z",
+                     "newVersionAgeInDays": 5,
+                     "newMajor": 3,
+                     "newMinor": 7,
+                     "newPatch": 0,
+                     "updateType": "minor",
+                     "isBreaking": false,
+                     "branchName": "renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x"
+                   }
+                 ],
+                 "versioning": "maven",
+                 "warnings": [],
+                 "sourceUrl": "https://github.com/apache/maven-surefire",
+                 "registryUrl": "https://repo.maven.apache.org/maven2",
+                 "homepage": "https://maven.apache.org/surefire/",
+                 "packageScope": "org.apache.maven.plugins",
+                 "respectLatest": false,
+                 "currentVersion": "3.2.5",
+                 "isSingleVersion": true,
+                 "fixedVersion": "3.2.5"
+               }
+             ],
+             "packageFileVersion": "2.0.1"
+           }
+         ]
+       }
+DEBUG: detectSemanticCommits() (repository=meindonsa/toolbox-config)
+DEBUG: semanticCommits: returning "enabled" from cache (repository=meindonsa/toolbox-config)
+DEBUG: processRepo() (repository=meindonsa/toolbox-config)
+DEBUG: Processing 6 branches: renovate/jakarta.version, renovate/lombok.version, renovate/modelmapper.version, renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x, renovate/spring-boot.version, renovate/swagger.version (repository=meindonsa/toolbox-config)
+DEBUG: getBranchPr(renovate/modelmapper.version) (repository=meindonsa/toolbox-config)
+DEBUG: findPr(renovate/modelmapper.version, undefined, open) (repository=meindonsa/toolbox-config)
+DEBUG: PR cache: cached data not found, creating new cache (repository=meindonsa/toolbox-config)
+DEBUG: PR cache: initial fetch (repository=meindonsa/toolbox-config)
+DEBUG: http cache: saving https://api.github.com/repos/meindonsa/toolbox-config/pulls?per_page=100&state=all&sort=updated&direction=desc&page=1 (etag=W/"0bad1fe55c00813aa4021d8aabe5b6016effd6064d3886ee785310dce9c5e2f8", lastModified=undefined) (repository=meindonsa/toolbox-config)
+DEBUG: PR cache: Filtered 4 PRs to 4 (user=meindonsa) (repository=meindonsa/toolbox-config)
+DEBUG: PR cache: getPrList success (repository=meindonsa/toolbox-config)
+       "pullsTotal": 4,
+       "requestsTotal": 1,
+       "apiQuotaAffected": true,
+       "durationMs": 1082
+DEBUG: getBranchPr(renovate/lombok.version) (repository=meindonsa/toolbox-config)
+DEBUG: findPr(renovate/lombok.version, undefined, open) (repository=meindonsa/toolbox-config)
+DEBUG: getBranchPr(renovate/jakarta.version) (repository=meindonsa/toolbox-config)
+DEBUG: findPr(renovate/jakarta.version, undefined, open) (repository=meindonsa/toolbox-config)
+DEBUG: getBranchPr(renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x) (repository=meindonsa/toolbox-config)
+DEBUG: findPr(renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x, undefined, open) (repository=meindonsa/toolbox-config)
+DEBUG: getBranchPr(renovate/swagger.version) (repository=meindonsa/toolbox-config)
+DEBUG: findPr(renovate/swagger.version, undefined, open) (repository=meindonsa/toolbox-config)
+DEBUG: getBranchPr(renovate/spring-boot.version) (repository=meindonsa/toolbox-config)
+DEBUG: findPr(renovate/spring-boot.version, undefined, open) (repository=meindonsa/toolbox-config)
+DEBUG: 0 PRs are currently open (repository=meindonsa/toolbox-config)
+DEBUG: ConcurrentPRs count = 0 (repository=meindonsa/toolbox-config)
+DEBUG: 0 PRs are currently open (repository=meindonsa/toolbox-config)
+DEBUG: VulnerabilityConcurrentPRs count = 0 (repository=meindonsa/toolbox-config)
+DEBUG: 0 already existing branches found. (repository=meindonsa/toolbox-config)
+DEBUG: Branches count = 0 (repository=meindonsa/toolbox-config)
+DEBUG: 0 already existing branches found. (repository=meindonsa/toolbox-config)
+DEBUG: VulnerabilityBranches count = 0 (repository=meindonsa/toolbox-config)
+DEBUG: Calculating PRs created so far in this hour currentHourStart=2026-12-15T11:00:00.000Z (repository=meindonsa/toolbox-config)
+DEBUG: 0 PRs have been created so far in this hour. (repository=meindonsa/toolbox-config)
+DEBUG: HourlyPRs count = 0 (repository=meindonsa/toolbox-config)
+DEBUG: Calculating commits so far in this hour currentHourStart=2026-12-15T11:00:00.000Z, for 6 branches (repository=meindonsa/toolbox-config)
+DEBUG: getAllBranchUpdateDates (repository=meindonsa/toolbox-config)
+DEBUG: 0 commits so far in this hour. (repository=meindonsa/toolbox-config)
+DEBUG: HourlyCommits count = 0 (repository=meindonsa/toolbox-config)
+DEBUG: syncBranchState() (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: syncBranchState(): Branch cache not found, creating minimal branchState (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: getBranchPr(renovate/modelmapper.version) (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: findPr(renovate/modelmapper.version, undefined, open) (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: branchExists=false (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: dependencyDashboardCheck=undefined (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Check for closed PR because recreating closed PRs is disabled. (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: findPr(renovate/modelmapper.version, chore(deps): update dependency org.modelmapper:modelmapper to v3.2.8, !open) (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: prAlreadyExisted=false (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Open PR Count: 0, Existing Branch Count: 0, Hourly PR Count: 0, Hourly Commit Count: 0 (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: prHourlyLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+       "limits": [{"depName": "org.modelmapper:modelmapper", "prHourlyLimit": 2}]
+DEBUG: Calculated lowest prHourlyLimit among the upgrades present in this branch is 2. (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: branchConcurrentLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+       "limits": [{"depName": "org.modelmapper:modelmapper", "branchConcurrentLimit": null}]
+DEBUG: Calculated lowest branchConcurrentLimit among the upgrades present in this branch is 10. (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: commitHourlyLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+       "limits": [{"depName": "org.modelmapper:modelmapper", "commitHourlyLimit": 0}]
+DEBUG: commitHourlyLimit of this branch is unlimited, because at least one of the upgrade has it's commitHourlyLimit set to "No limit" ie. 0 or null (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Checking schedule(schedule=at any time, tz=null, now=2026-12-15T11:12:55.780Z) (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: No schedule defined (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: GET https://api.github.com/repos/meindonsa/toolbox-config/rules/branches/master = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=403 retryCount=0, duration=642) (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Endpoint: https://api.github.com/repos/meindonsa/toolbox-config/rules/branches/master, needs paid GitHub plan (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Branch protection: Do not have permissions to detect rulesets for master (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: GET https://api.github.com/repos/meindonsa/toolbox-config/branches/master/protection = (code=ERR_NON_2XX_3XX_RESPONSE, statusCode=403 retryCount=0, duration=451) (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Branch protection: Do not have permissions to detect branch-protection for master (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Converting rebaseWhen=auto to rebaseWhen=conflicted because no rule for behind-base-branch applies (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Branch needs creating (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Using reuseExistingBranch: false (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: latest commit (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: manager.getUpdatedPackageFiles() reuseExistingBranch=false (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Updating org.modelmapper:modelmapper in pom.xml (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: updateArtifacts for updatedPackageFiles (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: Updated 1 package files (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: No updated lock files in branch (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: 1 file(s) to commit (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+ INFO: DRY-RUN: Would commit files to branch renovate/modelmapper.version. See debug logs for raw commit information (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: DRY-RUN: Would commit files to branch renovate/modelmapper.version (repository=meindonsa/toolbox-config, baseBranch=master, branch=renovate/modelmapper.version)
+       "branchName": "renovate/modelmapper.version",
+       "files": [
+         {
+           "type": "addition",
+           "path": "pom.xml",
+           "contents": "[content]",
+           "rawContents": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <groupId>com.meindonsa</groupId>\n    <artifactId>toolbox-config</artifactId>\n    <version>2.0.1</version>\n    <packaging>jar</packaging>\n    <url>https://maven.pkg.github.com/meindonsa/toolbox-config</url>\n    <name>toolbox-config</name>\n    <description>Toolbox Config module</description>\n\n    <properties>\n        <java.version>17</java.version>\n        <lombok.version>1.18.36</lombok.version>\n        <jakarta.version>4.0.0</jakarta.version>\n        <swagger.version>3.0.3</swagger.version>\n        <modelmapper.version>3.2.8</modelmapper.version>\n        <spring-boot.version>4.0.6</spring-boot.version>\n        <maven.compiler.source>${java.version}</maven.compiler.source>\n        <maven.compiler.target>${java.version}</maven.compiler.target>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n    </properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n            <version>${spring-boot.version}</version>\n            <optional>true</optional>\n        </dependency>\n\n        <dependency>\n            <groupId>org.springdoc</groupId>\n            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>\n            <version>${swagger.version}</version>\n        </dependency>\n\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-devtools</artifactId>\n            <version>${spring-boot.version}</version>\n            <scope>runtime</scope>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.projectlombok</groupId>\n            <artifactId>lombok</artifactId>\n            <version>${lombok.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.modelmapper</groupId>\n            <artifactId>modelmapper</artifactId>\n            <version>${modelmapper.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>jakarta.xml.bind</groupId>\n            <artifactId>jakarta.xml.bind-api</artifactId>\n            <version>${jakarta.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.glassfish.jaxb</groupId>\n            <artifactId>jaxb-runtime</artifactId>\n            <version>${jakarta.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-test</artifactId>\n            <version>${spring-boot.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-compiler-plugin</artifactId>\n                <configuration>\n                    <annotationProcessorPaths>\n                        <path>\n                            <groupId>org.projectlombok</groupId>\n                            <artifactId>lombok</artifactId>\n                            <version>${lombok.version}</version>\n                        </path>\n                    </annotationProcessorPaths>\n                </configuration>\n            </plugin>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n\n    <repositories>\n        <repository>\n            <id>spring-snapshots</id>\n            <name>Spring Snapshots</name>\n            <url>https://repo.spring.io/snapshot</url>\n            <releases>\n                <enabled>false</enabled>\n            </releases>\n        </repository>\n    </repositories>\n    <pluginRepositories>\n        <pluginRepository>\n            <id>spring-snapshots</id>\n            <name>Spring Snapshots</name>\n            <url>https://repo.spring.io/snapshot</url>\n            <releases>\n                <enabled>false</enabled>\n            </releases>\n        </pluginRepository>\n    </pluginRepositories>\n\n    <distributionManagement>\n        <repository>\n            <id>github</id>\n            <name>toolbox-config</name>\n            <url>https://maven.pkg.github.com/meindonsa/toolbox-config</url>\n        </repository>\n    </distributionManagement>\n</project>"
+         }
+       ],
+       "message": "chore(deps): update dependency org.modelmapper:modelmapper to v3.2.8",
+       "trailers": undefined,
+       "force": true,
+       "platformCommit": "auto",
+       "prTitle": "chore(deps): update dependency org.modelmapper:modelmapper to v3.2.8",
+       "autoApprove": false
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+DEBUG: latest commit (repository=meindonsa/toolbox-config, branch=renovate/modelmapper.version)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: syncBranchState() (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: syncBranchState(): Branch cache not found, creating minimal branchState (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: getBranchPr(renovate/lombok.version) (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: findPr(renovate/lombok.version, undefined, open) (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: branchExists=false (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: dependencyDashboardCheck=undefined (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: Check for closed PR because recreating closed PRs is disabled. (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: findPr(renovate/lombok.version, chore(deps): update dependency org.projectlombok:lombok to v1.18.48, !open) (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: prAlreadyExisted=false (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: Open PR Count: 0, Existing Branch Count: 0, Hourly PR Count: 0, Hourly Commit Count: 0 (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: prHourlyLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+       "limits": [{"depName": "org.projectlombok:lombok", "prHourlyLimit": 2}]
+DEBUG: Calculated lowest prHourlyLimit among the upgrades present in this branch is 2. (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: branchConcurrentLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+       "limits": [{"depName": "org.projectlombok:lombok", "branchConcurrentLimit": null}]
+DEBUG: Calculated lowest branchConcurrentLimit among the upgrades present in this branch is 10. (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: commitHourlyLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+       "limits": [{"depName": "org.projectlombok:lombok", "commitHourlyLimit": 0}]
+DEBUG: commitHourlyLimit of this branch is unlimited, because at least one of the upgrade has it's commitHourlyLimit set to "No limit" ie. 0 or null (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: Checking schedule(schedule=at any time, tz=null, now=2026-12-15T11:12:57.080Z) (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: No schedule defined (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: Converting rebaseWhen=auto to rebaseWhen=conflicted because no rule for behind-base-branch applies (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: Branch needs creating (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: Using reuseExistingBranch: false (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: latest commit (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: manager.getUpdatedPackageFiles() reuseExistingBranch=false (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: Updating org.projectlombok:lombok in pom.xml (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: updateArtifacts for updatedPackageFiles (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: Updated 1 package files (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: No updated lock files in branch (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: 1 file(s) to commit (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+ INFO: DRY-RUN: Would commit files to branch renovate/lombok.version. See debug logs for raw commit information (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: DRY-RUN: Would commit files to branch renovate/lombok.version (repository=meindonsa/toolbox-config, baseBranch=master, branch=renovate/lombok.version)
+       "branchName": "renovate/lombok.version",
+       "files": [
+         {
+           "type": "addition",
+           "path": "pom.xml",
+           "contents": "[content]",
+           "rawContents": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <groupId>com.meindonsa</groupId>\n    <artifactId>toolbox-config</artifactId>\n    <version>2.0.1</version>\n    <packaging>jar</packaging>\n    <url>https://maven.pkg.github.com/meindonsa/toolbox-config</url>\n    <name>toolbox-config</name>\n    <description>Toolbox Config module</description>\n\n    <properties>\n        <java.version>17</java.version>\n        <lombok.version>1.18.48</lombok.version>\n        <jakarta.version>4.0.0</jakarta.version>\n        <swagger.version>3.0.3</swagger.version>\n        <modelmapper.version>3.2.2</modelmapper.version>\n        <spring-boot.version>4.0.6</spring-boot.version>\n        <maven.compiler.source>${java.version}</maven.compiler.source>\n        <maven.compiler.target>${java.version}</maven.compiler.target>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n    </properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n            <version>${spring-boot.version}</version>\n            <optional>true</optional>\n        </dependency>\n\n        <dependency>\n            <groupId>org.springdoc</groupId>\n            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>\n            <version>${swagger.version}</version>\n        </dependency>\n\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-devtools</artifactId>\n            <version>${spring-boot.version}</version>\n            <scope>runtime</scope>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.projectlombok</groupId>\n            <artifactId>lombok</artifactId>\n            <version>${lombok.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.modelmapper</groupId>\n            <artifactId>modelmapper</artifactId>\n            <version>${modelmapper.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>jakarta.xml.bind</groupId>\n            <artifactId>jakarta.xml.bind-api</artifactId>\n            <version>${jakarta.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.glassfish.jaxb</groupId>\n            <artifactId>jaxb-runtime</artifactId>\n            <version>${jakarta.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-test</artifactId>\n            <version>${spring-boot.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-compiler-plugin</artifactId>\n                <configuration>\n                    <annotationProcessorPaths>\n                        <path>\n                            <groupId>org.projectlombok</groupId>\n                            <artifactId>lombok</artifactId>\n                            <version>${lombok.version}</version>\n                        </path>\n                    </annotationProcessorPaths>\n                </configuration>\n            </plugin>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n\n    <repositories>\n        <repository>\n            <id>spring-snapshots</id>\n            <name>Spring Snapshots</name>\n            <url>https://repo.spring.io/snapshot</url>\n            <releases>\n                <enabled>false</enabled>\n            </releases>\n        </repository>\n    </repositories>\n    <pluginRepositories>\n        <pluginRepository>\n            <id>spring-snapshots</id>\n            <name>Spring Snapshots</name>\n            <url>https://repo.spring.io/snapshot</url>\n            <releases>\n                <enabled>false</enabled>\n            </releases>\n        </pluginRepository>\n    </pluginRepositories>\n\n    <distributionManagement>\n        <repository>\n            <id>github</id>\n            <name>toolbox-config</name>\n            <url>https://maven.pkg.github.com/meindonsa/toolbox-config</url>\n        </repository>\n    </distributionManagement>\n</project>"
+         }
+       ],
+       "message": "chore(deps): update dependency org.projectlombok:lombok to v1.18.48",
+       "trailers": undefined,
+       "force": true,
+       "platformCommit": "auto",
+       "prTitle": "chore(deps): update dependency org.projectlombok:lombok to v1.18.48",
+       "autoApprove": false
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+DEBUG: latest commit (repository=meindonsa/toolbox-config, branch=renovate/lombok.version)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: syncBranchState() (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: syncBranchState(): Branch cache not found, creating minimal branchState (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: getBranchPr(renovate/jakarta.version) (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: findPr(renovate/jakarta.version, undefined, open) (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: branchExists=false (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: dependencyDashboardCheck=undefined (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: recreateClosed is true. No need to check for closed PR. (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: Open PR Count: 0, Existing Branch Count: 0, Hourly PR Count: 0, Hourly Commit Count: 0 (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: prHourlyLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+       "limits": [
+         {"depName": "org.glassfish.jaxb:jaxb-runtime", "prHourlyLimit": 2},
+         {"depName": "jakarta.xml.bind:jakarta.xml.bind-api", "prHourlyLimit": 2}
+       ]
+DEBUG: Calculated lowest prHourlyLimit among the upgrades present in this branch is 2. (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: branchConcurrentLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+       "limits": [
+         {"depName": "org.glassfish.jaxb:jaxb-runtime", "branchConcurrentLimit": null},
+         {
+           "depName": "jakarta.xml.bind:jakarta.xml.bind-api",
+           "branchConcurrentLimit": null
+         }
+       ]
+DEBUG: Calculated lowest branchConcurrentLimit among the upgrades present in this branch is 10. (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: commitHourlyLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+       "limits": [
+         {"depName": "org.glassfish.jaxb:jaxb-runtime", "commitHourlyLimit": 0},
+         {"depName": "jakarta.xml.bind:jakarta.xml.bind-api", "commitHourlyLimit": 0}
+       ]
+DEBUG: commitHourlyLimit of this branch is unlimited, because at least one of the upgrade has it's commitHourlyLimit set to "No limit" ie. 0 or null (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: Checking schedule(schedule=at any time, tz=null, now=2026-12-15T11:12:57.265Z) (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: No schedule defined (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: Converting rebaseWhen=auto to rebaseWhen=conflicted because no rule for behind-base-branch applies (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: Branch needs creating (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: Using reuseExistingBranch: false (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: latest commit (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: manager.getUpdatedPackageFiles() reuseExistingBranch=false (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: Updating org.glassfish.jaxb:jaxb-runtime in pom.xml (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: Updating jakarta.xml.bind:jakarta.xml.bind-api in pom.xml (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: updateArtifacts for updatedPackageFiles (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: Updated 1 package files (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: No updated lock files in branch (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: 1 file(s) to commit (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+ INFO: DRY-RUN: Would commit files to branch renovate/jakarta.version. See debug logs for raw commit information (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: DRY-RUN: Would commit files to branch renovate/jakarta.version (repository=meindonsa/toolbox-config, baseBranch=master, branch=renovate/jakarta.version)
+       "branchName": "renovate/jakarta.version",
+       "files": [
+         {
+           "type": "addition",
+           "path": "pom.xml",
+           "contents": "[content]",
+           "rawContents": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <groupId>com.meindonsa</groupId>\n    <artifactId>toolbox-config</artifactId>\n    <version>2.0.1</version>\n    <packaging>jar</packaging>\n    <url>https://maven.pkg.github.com/meindonsa/toolbox-config</url>\n    <name>toolbox-config</name>\n    <description>Toolbox Config module</description>\n\n    <properties>\n        <java.version>17</java.version>\n        <lombok.version>1.18.36</lombok.version>\n        <jakarta.version>4.0.6</jakarta.version>\n        <swagger.version>3.0.3</swagger.version>\n        <modelmapper.version>3.2.2</modelmapper.version>\n        <spring-boot.version>4.0.6</spring-boot.version>\n        <maven.compiler.source>${java.version}</maven.compiler.source>\n        <maven.compiler.target>${java.version}</maven.compiler.target>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n    </properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n            <version>${spring-boot.version}</version>\n            <optional>true</optional>\n        </dependency>\n\n        <dependency>\n            <groupId>org.springdoc</groupId>\n            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>\n            <version>${swagger.version}</version>\n        </dependency>\n\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-devtools</artifactId>\n            <version>${spring-boot.version}</version>\n            <scope>runtime</scope>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.projectlombok</groupId>\n            <artifactId>lombok</artifactId>\n            <version>${lombok.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.modelmapper</groupId>\n            <artifactId>modelmapper</artifactId>\n            <version>${modelmapper.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>jakarta.xml.bind</groupId>\n            <artifactId>jakarta.xml.bind-api</artifactId>\n            <version>${jakarta.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.glassfish.jaxb</groupId>\n            <artifactId>jaxb-runtime</artifactId>\n            <version>${jakarta.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-test</artifactId>\n            <version>${spring-boot.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-compiler-plugin</artifactId>\n                <configuration>\n                    <annotationProcessorPaths>\n                        <path>\n                            <groupId>org.projectlombok</groupId>\n                            <artifactId>lombok</artifactId>\n                            <version>${lombok.version}</version>\n                        </path>\n                    </annotationProcessorPaths>\n                </configuration>\n            </plugin>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n\n    <repositories>\n        <repository>\n            <id>spring-snapshots</id>\n            <name>Spring Snapshots</name>\n            <url>https://repo.spring.io/snapshot</url>\n            <releases>\n                <enabled>false</enabled>\n            </releases>\n        </repository>\n    </repositories>\n    <pluginRepositories>\n        <pluginRepository>\n            <id>spring-snapshots</id>\n            <name>Spring Snapshots</name>\n            <url>https://repo.spring.io/snapshot</url>\n            <releases>\n                <enabled>false</enabled>\n            </releases>\n        </pluginRepository>\n    </pluginRepositories>\n\n    <distributionManagement>\n        <repository>\n            <id>github</id>\n            <name>toolbox-config</name>\n            <url>https://maven.pkg.github.com/meindonsa/toolbox-config</url>\n        </repository>\n    </distributionManagement>\n</project>"
+         }
+       ],
+       "message": "chore(deps): update jakarta.version",
+       "trailers": undefined,
+       "force": true,
+       "platformCommit": "auto",
+       "prTitle": "chore(deps): update jakarta.version",
+       "autoApprove": false
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+DEBUG: latest commit (repository=meindonsa/toolbox-config, branch=renovate/jakarta.version)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: syncBranchState() (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: syncBranchState(): Branch cache not found, creating minimal branchState (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: getBranchPr(renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x) (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: findPr(renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x, undefined, open) (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: branchExists=false (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: dependencyDashboardCheck=undefined (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: Check for closed PR because recreating closed PRs is disabled. (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: findPr(renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x, chore(deps): update dependency org.apache.maven.plugins:maven-surefire-plugin to v3.7.0, !open) (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: prAlreadyExisted=false (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: Open PR Count: 0, Existing Branch Count: 0, Hourly PR Count: 0, Hourly Commit Count: 0 (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: prHourlyLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+       "limits": [
+         {
+           "depName": "org.apache.maven.plugins:maven-surefire-plugin",
+           "prHourlyLimit": 2
+         }
+       ]
+DEBUG: Calculated lowest prHourlyLimit among the upgrades present in this branch is 2. (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: branchConcurrentLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+       "limits": [
+         {
+           "depName": "org.apache.maven.plugins:maven-surefire-plugin",
+           "branchConcurrentLimit": null
+         }
+       ]
+DEBUG: Calculated lowest branchConcurrentLimit among the upgrades present in this branch is 10. (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: commitHourlyLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+       "limits": [
+         {
+           "depName": "org.apache.maven.plugins:maven-surefire-plugin",
+           "commitHourlyLimit": 0
+         }
+       ]
+DEBUG: commitHourlyLimit of this branch is unlimited, because at least one of the upgrade has it's commitHourlyLimit set to "No limit" ie. 0 or null (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: Checking schedule(schedule=at any time, tz=null, now=2026-12-15T11:12:57.437Z) (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: No schedule defined (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: Converting rebaseWhen=auto to rebaseWhen=conflicted because no rule for behind-base-branch applies (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: Branch needs creating (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: Using reuseExistingBranch: false (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: latest commit (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: manager.getUpdatedPackageFiles() reuseExistingBranch=false (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: Updating org.apache.maven.plugins:maven-surefire-plugin in pom.xml (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: updateArtifacts for updatedPackageFiles (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: Updated 1 package files (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: No updated lock files in branch (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: 1 file(s) to commit (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+ INFO: DRY-RUN: Would commit files to branch renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x. See debug logs for raw commit information (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: DRY-RUN: Would commit files to branch renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x (repository=meindonsa/toolbox-config, baseBranch=master, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+       "branchName": "renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x",
+       "files": [
+         {
+           "type": "addition",
+           "path": "pom.xml",
+           "contents": "[content]",
+           "rawContents": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <groupId>com.meindonsa</groupId>\n    <artifactId>toolbox-config</artifactId>\n    <version>2.0.1</version>\n    <packaging>jar</packaging>\n    <url>https://maven.pkg.github.com/meindonsa/toolbox-config</url>\n    <name>toolbox-config</name>\n    <description>Toolbox Config module</description>\n\n    <properties>\n        <java.version>17</java.version>\n        <lombok.version>1.18.36</lombok.version>\n        <jakarta.version>4.0.0</jakarta.version>\n        <swagger.version>3.0.3</swagger.version>\n        <modelmapper.version>3.2.2</modelmapper.version>\n        <spring-boot.version>4.0.6</spring-boot.version>\n        <maven.compiler.source>${java.version}</maven.compiler.source>\n        <maven.compiler.target>${java.version}</maven.compiler.target>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n    </properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n            <version>${spring-boot.version}</version>\n            <optional>true</optional>\n        </dependency>\n\n        <dependency>\n            <groupId>org.springdoc</groupId>\n            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>\n            <version>${swagger.version}</version>\n        </dependency>\n\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-devtools</artifactId>\n            <version>${spring-boot.version}</version>\n            <scope>runtime</scope>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.projectlombok</groupId>\n            <artifactId>lombok</artifactId>\n            <version>${lombok.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.modelmapper</groupId>\n            <artifactId>modelmapper</artifactId>\n            <version>${modelmapper.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>jakarta.xml.bind</groupId>\n            <artifactId>jakarta.xml.bind-api</artifactId>\n            <version>${jakarta.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.glassfish.jaxb</groupId>\n            <artifactId>jaxb-runtime</artifactId>\n            <version>${jakarta.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-test</artifactId>\n            <version>${spring-boot.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-compiler-plugin</artifactId>\n                <configuration>\n                    <annotationProcessorPaths>\n                        <path>\n                            <groupId>org.projectlombok</groupId>\n                            <artifactId>lombok</artifactId>\n                            <version>${lombok.version}</version>\n                        </path>\n                    </annotationProcessorPaths>\n                </configuration>\n            </plugin>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.7.0</version>\n            </plugin>\n        </plugins>\n    </build>\n\n    <repositories>\n        <repository>\n            <id>spring-snapshots</id>\n            <name>Spring Snapshots</name>\n            <url>https://repo.spring.io/snapshot</url>\n            <releases>\n                <enabled>false</enabled>\n            </releases>\n        </repository>\n    </repositories>\n    <pluginRepositories>\n        <pluginRepository>\n            <id>spring-snapshots</id>\n            <name>Spring Snapshots</name>\n            <url>https://repo.spring.io/snapshot</url>\n            <releases>\n                <enabled>false</enabled>\n            </releases>\n        </pluginRepository>\n    </pluginRepositories>\n\n    <distributionManagement>\n        <repository>\n            <id>github</id>\n            <name>toolbox-config</name>\n            <url>https://maven.pkg.github.com/meindonsa/toolbox-config</url>\n        </repository>\n    </distributionManagement>\n</project>"
+         }
+       ],
+       "message": "chore(deps): update dependency org.apache.maven.plugins:maven-surefire-plugin to v3.7.0",
+       "trailers": undefined,
+       "force": true,
+       "platformCommit": "auto",
+       "prTitle": "chore(deps): update dependency org.apache.maven.plugins:maven-surefire-plugin to v3.7.0",
+       "autoApprove": false
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+DEBUG: latest commit (repository=meindonsa/toolbox-config, branch=renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: syncBranchState() (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: syncBranchState(): Branch cache not found, creating minimal branchState (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: getBranchPr(renovate/swagger.version) (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: findPr(renovate/swagger.version, undefined, open) (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: branchExists=false (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: dependencyDashboardCheck=undefined (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: Check for closed PR because recreating closed PRs is disabled. (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: findPr(renovate/swagger.version, chore(deps): update dependency org.springdoc:springdoc-openapi-starter-webmvc-ui to v3.3.0, !open) (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: prAlreadyExisted=false (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: Open PR Count: 0, Existing Branch Count: 0, Hourly PR Count: 0, Hourly Commit Count: 0 (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: prHourlyLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+       "limits": [
+         {
+           "depName": "org.springdoc:springdoc-openapi-starter-webmvc-ui",
+           "prHourlyLimit": 2
+         }
+       ]
+DEBUG: Calculated lowest prHourlyLimit among the upgrades present in this branch is 2. (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: branchConcurrentLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+       "limits": [
+         {
+           "depName": "org.springdoc:springdoc-openapi-starter-webmvc-ui",
+           "branchConcurrentLimit": null
+         }
+       ]
+DEBUG: Calculated lowest branchConcurrentLimit among the upgrades present in this branch is 10. (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: commitHourlyLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+       "limits": [
+         {
+           "depName": "org.springdoc:springdoc-openapi-starter-webmvc-ui",
+           "commitHourlyLimit": 0
+         }
+       ]
+DEBUG: commitHourlyLimit of this branch is unlimited, because at least one of the upgrade has it's commitHourlyLimit set to "No limit" ie. 0 or null (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: Checking schedule(schedule=at any time, tz=null, now=2026-12-15T11:12:57.608Z) (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: No schedule defined (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: Converting rebaseWhen=auto to rebaseWhen=conflicted because no rule for behind-base-branch applies (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: Branch needs creating (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: Using reuseExistingBranch: false (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: latest commit (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: manager.getUpdatedPackageFiles() reuseExistingBranch=false (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: Updating org.springdoc:springdoc-openapi-starter-webmvc-ui in pom.xml (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: updateArtifacts for updatedPackageFiles (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: Updated 1 package files (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: No updated lock files in branch (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: 1 file(s) to commit (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+ INFO: DRY-RUN: Would commit files to branch renovate/swagger.version. See debug logs for raw commit information (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: DRY-RUN: Would commit files to branch renovate/swagger.version (repository=meindonsa/toolbox-config, baseBranch=master, branch=renovate/swagger.version)
+       "branchName": "renovate/swagger.version",
+       "files": [
+         {
+           "type": "addition",
+           "path": "pom.xml",
+           "contents": "[content]",
+           "rawContents": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <groupId>com.meindonsa</groupId>\n    <artifactId>toolbox-config</artifactId>\n    <version>2.0.1</version>\n    <packaging>jar</packaging>\n    <url>https://maven.pkg.github.com/meindonsa/toolbox-config</url>\n    <name>toolbox-config</name>\n    <description>Toolbox Config module</description>\n\n    <properties>\n        <java.version>17</java.version>\n        <lombok.version>1.18.36</lombok.version>\n        <jakarta.version>4.0.0</jakarta.version>\n        <swagger.version>3.3.0</swagger.version>\n        <modelmapper.version>3.2.2</modelmapper.version>\n        <spring-boot.version>4.0.6</spring-boot.version>\n        <maven.compiler.source>${java.version}</maven.compiler.source>\n        <maven.compiler.target>${java.version}</maven.compiler.target>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n    </properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n            <version>${spring-boot.version}</version>\n            <optional>true</optional>\n        </dependency>\n\n        <dependency>\n            <groupId>org.springdoc</groupId>\n            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>\n            <version>${swagger.version}</version>\n        </dependency>\n\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-devtools</artifactId>\n            <version>${spring-boot.version}</version>\n            <scope>runtime</scope>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.projectlombok</groupId>\n            <artifactId>lombok</artifactId>\n            <version>${lombok.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.modelmapper</groupId>\n            <artifactId>modelmapper</artifactId>\n            <version>${modelmapper.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>jakarta.xml.bind</groupId>\n            <artifactId>jakarta.xml.bind-api</artifactId>\n            <version>${jakarta.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.glassfish.jaxb</groupId>\n            <artifactId>jaxb-runtime</artifactId>\n            <version>${jakarta.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-test</artifactId>\n            <version>${spring-boot.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-compiler-plugin</artifactId>\n                <configuration>\n                    <annotationProcessorPaths>\n                        <path>\n                            <groupId>org.projectlombok</groupId>\n                            <artifactId>lombok</artifactId>\n                            <version>${lombok.version}</version>\n                        </path>\n                    </annotationProcessorPaths>\n                </configuration>\n            </plugin>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n\n    <repositories>\n        <repository>\n            <id>spring-snapshots</id>\n            <name>Spring Snapshots</name>\n            <url>https://repo.spring.io/snapshot</url>\n            <releases>\n                <enabled>false</enabled>\n            </releases>\n        </repository>\n    </repositories>\n    <pluginRepositories>\n        <pluginRepository>\n            <id>spring-snapshots</id>\n            <name>Spring Snapshots</name>\n            <url>https://repo.spring.io/snapshot</url>\n            <releases>\n                <enabled>false</enabled>\n            </releases>\n        </pluginRepository>\n    </pluginRepositories>\n\n    <distributionManagement>\n        <repository>\n            <id>github</id>\n            <name>toolbox-config</name>\n            <url>https://maven.pkg.github.com/meindonsa/toolbox-config</url>\n        </repository>\n    </distributionManagement>\n</project>"
+         }
+       ],
+       "message": "chore(deps): update dependency org.springdoc:springdoc-openapi-starter-webmvc-ui to v3.3.0",
+       "trailers": undefined,
+       "force": true,
+       "platformCommit": "auto",
+       "prTitle": "chore(deps): update dependency org.springdoc:springdoc-openapi-starter-webmvc-ui to v3.3.0",
+       "autoApprove": false
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+DEBUG: latest commit (repository=meindonsa/toolbox-config, branch=renovate/swagger.version)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: syncBranchState() (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: syncBranchState(): Branch cache not found, creating minimal branchState (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: getBranchPr(renovate/spring-boot.version) (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: findPr(renovate/spring-boot.version, undefined, open) (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: branchExists=false (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: dependencyDashboardCheck=undefined (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: Check for closed PR because recreating closed PRs is disabled. (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: findPr(renovate/spring-boot.version, chore(deps): update spring-boot.version to v4.2.0, !open) (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: prAlreadyExisted=false (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: Open PR Count: 0, Existing Branch Count: 0, Hourly PR Count: 0, Hourly Commit Count: 0 (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: prHourlyLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+       "limits": [
+         {
+           "depName": "org.springframework.boot:spring-boot-starter-test",
+           "prHourlyLimit": 2
+         },
+         {
+           "depName": "org.springframework.boot:spring-boot-devtools",
+           "prHourlyLimit": 2
+         },
+         {
+           "depName": "org.springframework.boot:spring-boot-starter-web",
+           "prHourlyLimit": 2
+         }
+       ]
+DEBUG: Calculated lowest prHourlyLimit among the upgrades present in this branch is 2. (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: branchConcurrentLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+       "limits": [
+         {
+           "depName": "org.springframework.boot:spring-boot-starter-test",
+           "branchConcurrentLimit": null
+         },
+         {
+           "depName": "org.springframework.boot:spring-boot-devtools",
+           "branchConcurrentLimit": null
+         },
+         {
+           "depName": "org.springframework.boot:spring-boot-starter-web",
+           "branchConcurrentLimit": null
+         }
+       ]
+DEBUG: Calculated lowest branchConcurrentLimit among the upgrades present in this branch is 10. (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: commitHourlyLimit of the upgrades present in this branch (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+       "limits": [
+         {
+           "depName": "org.springframework.boot:spring-boot-starter-test",
+           "commitHourlyLimit": 0
+         },
+         {
+           "depName": "org.springframework.boot:spring-boot-devtools",
+           "commitHourlyLimit": 0
+         },
+         {
+           "depName": "org.springframework.boot:spring-boot-starter-web",
+           "commitHourlyLimit": 0
+         }
+       ]
+DEBUG: commitHourlyLimit of this branch is unlimited, because at least one of the upgrade has it's commitHourlyLimit set to "No limit" ie. 0 or null (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: Checking schedule(schedule=at any time, tz=null, now=2026-12-15T11:12:57.822Z) (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: No schedule defined (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: Converting rebaseWhen=auto to rebaseWhen=conflicted because no rule for behind-base-branch applies (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: Branch needs creating (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: Using reuseExistingBranch: false (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: latest commit (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: manager.getUpdatedPackageFiles() reuseExistingBranch=false (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: Updating org.springframework.boot:spring-boot-starter-test in pom.xml (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: updateArtifacts for updatedPackageFiles (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: Updated 1 package files (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: No updated lock files in branch (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: 1 file(s) to commit (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+ INFO: DRY-RUN: Would commit files to branch renovate/spring-boot.version. See debug logs for raw commit information (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: DRY-RUN: Would commit files to branch renovate/spring-boot.version (repository=meindonsa/toolbox-config, baseBranch=master, branch=renovate/spring-boot.version)
+       "branchName": "renovate/spring-boot.version",
+       "files": [
+         {
+           "type": "addition",
+           "path": "pom.xml",
+           "contents": "[content]",
+           "rawContents": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <groupId>com.meindonsa</groupId>\n    <artifactId>toolbox-config</artifactId>\n    <version>2.0.1</version>\n    <packaging>jar</packaging>\n    <url>https://maven.pkg.github.com/meindonsa/toolbox-config</url>\n    <name>toolbox-config</name>\n    <description>Toolbox Config module</description>\n\n    <properties>\n        <java.version>17</java.version>\n        <lombok.version>1.18.36</lombok.version>\n        <jakarta.version>4.0.0</jakarta.version>\n        <swagger.version>3.0.3</swagger.version>\n        <modelmapper.version>3.2.2</modelmapper.version>\n        <spring-boot.version>4.2.0</spring-boot.version>\n        <maven.compiler.source>${java.version}</maven.compiler.source>\n        <maven.compiler.target>${java.version}</maven.compiler.target>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n    </properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n            <version>${spring-boot.version}</version>\n            <optional>true</optional>\n        </dependency>\n\n        <dependency>\n            <groupId>org.springdoc</groupId>\n            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>\n            <version>${swagger.version}</version>\n        </dependency>\n\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-devtools</artifactId>\n            <version>${spring-boot.version}</version>\n            <scope>runtime</scope>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.projectlombok</groupId>\n            <artifactId>lombok</artifactId>\n            <version>${lombok.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.modelmapper</groupId>\n            <artifactId>modelmapper</artifactId>\n            <version>${modelmapper.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>jakarta.xml.bind</groupId>\n            <artifactId>jakarta.xml.bind-api</artifactId>\n            <version>${jakarta.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.glassfish.jaxb</groupId>\n            <artifactId>jaxb-runtime</artifactId>\n            <version>${jakarta.version}</version>\n            <optional>true</optional>\n        </dependency>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-test</artifactId>\n            <version>${spring-boot.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-compiler-plugin</artifactId>\n                <configuration>\n                    <annotationProcessorPaths>\n                        <path>\n                            <groupId>org.projectlombok</groupId>\n                            <artifactId>lombok</artifactId>\n                            <version>${lombok.version}</version>\n                        </path>\n                    </annotationProcessorPaths>\n                </configuration>\n            </plugin>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n\n    <repositories>\n        <repository>\n            <id>spring-snapshots</id>\n            <name>Spring Snapshots</name>\n            <url>https://repo.spring.io/snapshot</url>\n            <releases>\n                <enabled>false</enabled>\n            </releases>\n        </repository>\n    </repositories>\n    <pluginRepositories>\n        <pluginRepository>\n            <id>spring-snapshots</id>\n            <name>Spring Snapshots</name>\n            <url>https://repo.spring.io/snapshot</url>\n            <releases>\n                <enabled>false</enabled>\n            </releases>\n        </pluginRepository>\n    </pluginRepositories>\n\n    <distributionManagement>\n        <repository>\n            <id>github</id>\n            <name>toolbox-config</name>\n            <url>https://maven.pkg.github.com/meindonsa/toolbox-config</url>\n        </repository>\n    </distributionManagement>\n</project>"
+         }
+       ],
+       "message": "chore(deps): update spring-boot.version to v4.2.0",
+       "trailers": undefined,
+       "force": true,
+       "platformCommit": "auto",
+       "prTitle": "chore(deps): update spring-boot.version to v4.2.0",
+       "autoApprove": false
+DEBUG: Setting current branch to master (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+DEBUG: latest commit (repository=meindonsa/toolbox-config, branch=renovate/spring-boot.version)
+       "branchName": "master",
+       "latestCommitDate": "2026-06-21T11:17:36.000Z",
+       "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"
+DEBUG: No renovate config file found (repository=meindonsa/toolbox-config)
+DEBUG: Config does not need migration (repository=meindonsa/toolbox-config)
+DEBUG: ensureDependencyDashboard() (repository=meindonsa/toolbox-config)
+ INFO: DRY-RUN: Would close Dependency Dashboard (repository=meindonsa/toolbox-config)
+       "title": "Dependency Dashboard"
+DEBUG: checkReconfigureBranch() (repository=meindonsa/toolbox-config)
+DEBUG: No reconfigure branch found (repository=meindonsa/toolbox-config)
+       "reconfigureBranch": "renovate/reconfigure"
+DEBUG: Removing any stale branches (repository=meindonsa/toolbox-config)
+DEBUG: config.repoIsOnboarded=true (repository=meindonsa/toolbox-config)
+DEBUG: No renovate branches found (repository=meindonsa/toolbox-config)
+ INFO: DRY-RUN: Would save repository cache. (repository=meindonsa/toolbox-config)
+DEBUG: Retrieving issueList (repository=meindonsa/toolbox-config)
+DEBUG: Retrieving issueList (repository=meindonsa/toolbox-config)
+DEBUG: Retrieved 0 issues (repository=meindonsa/toolbox-config)
+DEBUG: Issues cache: Setting 0 issues in cache (repository=meindonsa/toolbox-config)
+DEBUG: Retrieved 0 issues (repository=meindonsa/toolbox-config)
+DEBUG: Issues cache: Setting 0 issues in cache (repository=meindonsa/toolbox-config)
+DEBUG: PackageFiles.clear() - Package files deleted (repository=meindonsa/toolbox-config)
+DEBUG: Repo is activated (repository=meindonsa/toolbox-config)
+DEBUG: Branch summary (repository=meindonsa/toolbox-config)
+       "cacheModified": undefined,
+       "baseBranches": [{"branchName": "master", "sha": "d8163502bf94ce025d834b6d120ebd43554ae3ff"}],
+       "branches": [],
+       "defaultBranch": "master",
+       "inactiveBranches": [
+         "renovate/modelmapper.version",
+         "renovate/lombok.version",
+         "renovate/jakarta.version",
+         "renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x",
+         "renovate/swagger.version",
+         "renovate/spring-boot.version"
+       ]
+DEBUG: branches info extended (repository=meindonsa/toolbox-config)
+       "branchesInformation": [
+         {
+           "baseBranch": "master",
+           "branchName": "renovate/modelmapper.version",
+           "prNo": null,
+           "prTitle": "chore(deps): update dependency org.modelmapper:modelmapper to v3.2.8",
+           "result": "no-work",
+           "upgrades": [
+             {
+               "datasource": "maven",
+               "depName": "org.modelmapper:modelmapper",
+               "displayPending": "",
+               "fixedVersion": "3.2.2",
+               "currentVersion": "3.2.2",
+               "currentValue": "3.2.2",
+               "newValue": "3.2.8",
+               "newVersion": "3.2.8",
+               "packageFile": "pom.xml",
+               "updateType": "patch",
+               "packageName": "org.modelmapper:modelmapper"
+             }
+           ]
+         },
+         {
+           "baseBranch": "master",
+           "branchName": "renovate/lombok.version",
+           "prNo": null,
+           "prTitle": "chore(deps): update dependency org.projectlombok:lombok to v1.18.48",
+           "result": "no-work",
+           "upgrades": [
+             {
+               "datasource": "maven",
+               "depName": "org.projectlombok:lombok",
+               "displayPending": "",
+               "fixedVersion": "1.18.36",
+               "currentVersion": "1.18.36",
+               "currentValue": "1.18.36",
+               "newValue": "1.18.48",
+               "newVersion": "1.18.48",
+               "packageFile": "pom.xml",
+               "updateType": "patch",
+               "packageName": "org.projectlombok:lombok"
+             },
+             {
+               "datasource": "maven",
+               "depName": "org.projectlombok:lombok",
+               "displayPending": "",
+               "fixedVersion": "1.18.36",
+               "currentVersion": "1.18.36",
+               "currentValue": "1.18.36",
+               "newValue": "1.18.48",
+               "newVersion": "1.18.48",
+               "packageFile": "pom.xml",
+               "updateType": "patch",
+               "packageName": "org.projectlombok:lombok"
+             }
+           ]
+         },
+         {
+           "baseBranch": "master",
+           "branchName": "renovate/jakarta.version",
+           "prNo": null,
+           "prTitle": "chore(deps): update jakarta.version",
+           "result": "no-work",
+           "upgrades": [
+             {
+               "datasource": "maven",
+               "depName": "org.glassfish.jaxb:jaxb-runtime",
+               "displayPending": "",
+               "fixedVersion": "4.0.0",
+               "currentVersion": "4.0.0",
+               "currentValue": "4.0.0",
+               "newValue": "4.0.10",
+               "newVersion": "4.0.10",
+               "packageFile": "pom.xml",
+               "updateType": "patch",
+               "packageName": "org.glassfish.jaxb:jaxb-runtime"
+             },
+             {
+               "datasource": "maven",
+               "depName": "jakarta.xml.bind:jakarta.xml.bind-api",
+               "displayPending": "",
+               "fixedVersion": "4.0.0",
+               "currentVersion": "4.0.0",
+               "currentValue": "4.0.0",
+               "newValue": "4.0.6",
+               "newVersion": "4.0.6",
+               "packageFile": "pom.xml",
+               "updateType": "patch",
+               "packageName": "jakarta.xml.bind:jakarta.xml.bind-api"
+             }
+           ]
+         },
+         {
+           "baseBranch": "master",
+           "branchName": "renovate/org.apache.maven.plugins-maven-surefire-plugin-3.x",
+           "prNo": null,
+           "prTitle": "chore(deps): update dependency org.apache.maven.plugins:maven-surefire-plugin to v3.7.0",
+           "result": "no-work",
+           "upgrades": [
+             {
+               "datasource": "maven",
+               "depName": "org.apache.maven.plugins:maven-surefire-plugin",
+               "displayPending": "",
+               "fixedVersion": "3.2.5",
+               "currentVersion": "3.2.5",
+               "currentValue": "3.2.5",
+               "newValue": "3.7.0",
+               "newVersion": "3.7.0",
+               "packageFile": "pom.xml",
+               "updateType": "minor",
+               "packageName": "org.apache.maven.plugins:maven-surefire-plugin"
+             }
+           ]
+         },
+         {
+           "baseBranch": "master",
+           "branchName": "renovate/swagger.version",
+           "prNo": null,
+           "prTitle": "chore(deps): update dependency org.springdoc:springdoc-openapi-starter-webmvc-ui to v3.3.0",
+           "result": "no-work",
+           "upgrades": [
+             {
+               "datasource": "maven",
+               "depName": "org.springdoc:springdoc-openapi-starter-webmvc-ui",
+               "displayPending": "",
+               "fixedVersion": "3.0.3",
+               "currentVersion": "3.0.3",
+               "currentValue": "3.0.3",
+               "newValue": "3.3.0",
+               "newVersion": "3.3.0",
+               "packageFile": "pom.xml",
+               "updateType": "minor",
+               "packageName": "org.springdoc:springdoc-openapi-starter-webmvc-ui"
+             }
+           ]
+         },
+         {
+           "baseBranch": "master",
+           "branchName": "renovate/spring-boot.version",
+           "prNo": null,
+           "prTitle": "chore(deps): update spring-boot.version to v4.2.0",
+           "result": "no-work",
+           "upgrades": [
+             {
+               "datasource": "maven",
+               "depName": "org.springframework.boot:spring-boot-starter-test",
+               "displayPending": "",
+               "fixedVersion": "4.0.6",
+               "currentVersion": "4.0.6",
+               "currentValue": "4.0.6",
+               "newValue": "4.2.0",
+               "newVersion": "4.2.0",
+               "packageFile": "pom.xml",
+               "updateType": "minor",
+               "packageName": "org.springframework.boot:spring-boot-starter-test"
+             },
+             {
+               "datasource": "maven",
+               "depName": "org.springframework.boot:spring-boot-devtools",
+               "displayPending": "",
+               "fixedVersion": "4.0.6",
+               "currentVersion": "4.0.6",
+               "currentValue": "4.0.6",
+               "newValue": "4.2.0",
+               "newVersion": "4.2.0",
+               "packageFile": "pom.xml",
+               "updateType": "minor",
+               "packageName": "org.springframework.boot:spring-boot-devtools"
+             },
+             {
+               "datasource": "maven",
+               "depName": "org.springframework.boot:spring-boot-starter-web",
+               "displayPending": "",
+               "fixedVersion": "4.0.6",
+               "currentVersion": "4.0.6",
+               "currentValue": "4.0.6",
+               "newValue": "4.2.0",
+               "newVersion": "4.2.0",
+               "packageFile": "pom.xml",
+               "updateType": "minor",
+               "packageName": "org.springframework.boot:spring-boot-starter-web"
+             }
+           ]
+         }
+       ]
+DEBUG: Updates summary (repository=meindonsa/toolbox-config)
+       "updateSummary": [
+         {
+           "baseBranch": "master",
+           "total": 10,
+           "vulnerabilityAlert": 0,
+           "updates": {"patch": 5, "minor": 5},
+           "managers": {
+             "maven": {
+               "total": 10,
+               "vulnerabilityAlert": 0,
+               "updates": {"patch": 5, "minor": 5}
+             }
+           }
+         }
+       ]
+DEBUG: Renovate repository PR statistics (repository=meindonsa/toolbox-config)
+       "stats": {"total": 4, "open": 0, "closed": 0, "merged": 4},
+       "lastPRMergedAt": "2026-06-21T11:13:51Z"
+DEBUG: Repository result: done, status: activated, enabled: true, onboarded: true (repository=meindonsa/toolbox-config)
+DEBUG: repository problems (repository=meindonsa/toolbox-config)
+       "repoProblems": [
+         "⚠️ WARN: Cannot access vulnerability alerts. Please ensure permissions have been granted."
+       ]
+DEBUG: Repository timing splits (milliseconds) (repository=meindonsa/toolbox-config)
+       "splits": {"init": 7816, "onboarding": 3, "extract": 776, "lookup": 6220, "update": 3353},
+       "total": 19255
+DEBUG: Package cache statistics (repository=meindonsa/toolbox-config)
+       "get": {"count": 105, "avgMs": 5, "medianMs": 2, "maxMs": 121, "totalMs": 540},
+       "set": {"count": 57, "avgMs": 30, "medianMs": 7, "maxMs": 308, "totalMs": 1686}
+DEBUG: Datasource cache statistics (repository=meindonsa/toolbox-config)
+       "maven": {
+         "https://repo.spring.io/snapshot": {"hit": 0, "miss": 9, "set": 0, "skip": 3},
+         "https://repo.maven.apache.org/maven2": {
+           "hit": 0,
+           "miss": 9,
+           "set": 9,
+           "skip": 0
+         }
+       }
+DEBUG: HTTP statistics (repository=meindonsa/toolbox-config)
+       "hosts": {
+         "api.github.com": {
+           "count": 7,
+           "reqAvgMs": 772,
+           "reqMedianMs": 733,
+           "reqMaxMs": 1058,
+           "queueAvgMs": 1,
+           "queueMedianMs": 0,
+           "queueMaxMs": 2
+         },
+         "repo.maven.apache.org": {
+           "count": 27,
+           "reqAvgMs": 365,
+           "reqMedianMs": 240,
+           "reqMaxMs": 1258,
+           "queueAvgMs": 3,
+           "queueMedianMs": 1,
+           "queueMaxMs": 10
+         },
+         "repo.spring.io": {
+           "count": 21,
+           "reqAvgMs": 559,
+           "reqMedianMs": 315,
+           "reqMaxMs": 1425,
+           "queueAvgMs": 5,
+           "queueMedianMs": 2,
+           "queueMaxMs": 14
+         }
+       },
+       "requests": 55
+DEBUG: HTTP cache statistics (repository=meindonsa/toolbox-config)
+       "https://api.github.com": {"/repos/meindonsa/toolbox-config/pulls": {"hit": 0, "miss": 1}},
+       "https://repo.maven.apache.org": {
+         "/maven2/jakarta/xml/bind/jakarta.xml.bind-api-parent/4.0.6/jakarta.xml.bind-api-parent-4.0.6.pom": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/jakarta/xml/bind/jakarta.xml.bind-api/4.0.6/jakarta.xml.bind-api-4.0.6.pom": {
+           "hit": 0,
+           "miss": 1,
+           "localHit": 1
+         },
+         "/maven2/jakarta/xml/bind/jakarta.xml.bind-api/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/apache/maven/plugins/maven-surefire-plugin/3.7.0/maven-surefire-plugin-3.7.0.pom": {
+           "hit": 0,
+           "miss": 1,
+           "localHit": 1
+         },
+         "/maven2/org/apache/maven/plugins/maven-surefire-plugin/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/apache/maven/surefire/surefire/3.7.0/surefire-3.7.0.pom": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/glassfish/jaxb/jaxb-parent/4.0.10/jaxb-parent-4.0.10.pom": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/glassfish/jaxb/jaxb-runtime-parent/4.0.10/jaxb-runtime-parent-4.0.10.pom": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/glassfish/jaxb/jaxb-runtime/4.0.10/jaxb-runtime-4.0.10.pom": {
+           "hit": 0,
+           "miss": 1,
+           "localHit": 1
+         },
+         "/maven2/org/glassfish/jaxb/jaxb-runtime/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/modelmapper/modelmapper-parent/3.2.8/modelmapper-parent-3.2.8.pom": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/modelmapper/modelmapper/3.2.8/modelmapper-3.2.8.pom": {
+           "hit": 0,
+           "miss": 1,
+           "localHit": 1
+         },
+         "/maven2/org/modelmapper/modelmapper/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/projectlombok/lombok/1.18.48/lombok-1.18.48.pom": {
+           "hit": 0,
+           "miss": 1,
+           "localHit": 2
+         },
+         "/maven2/org/projectlombok/lombok/maven-metadata.xml": {"hit": 0, "miss": 1},
+         "/maven2/org/springdoc/springdoc-openapi-starter-webmvc-ui/3.3.0/springdoc-openapi-starter-webmvc-ui-3.3.0.pom": {
+           "hit": 0,
+           "miss": 1,
+           "localHit": 1
+         },
+         "/maven2/org/springdoc/springdoc-openapi-starter-webmvc-ui/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/springdoc/springdoc-openapi/3.3.0/springdoc-openapi-3.3.0.pom": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/springframework/boot/spring-boot-devtools/4.0.6/spring-boot-devtools-4.0.6.pom": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/springframework/boot/spring-boot-devtools/4.2.0/spring-boot-devtools-4.2.0.pom": {
+           "hit": 0,
+           "miss": 1,
+           "localHit": 1
+         },
+         "/maven2/org/springframework/boot/spring-boot-devtools/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/springframework/boot/spring-boot-starter-test/4.0.6/spring-boot-starter-test-4.0.6.pom": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/springframework/boot/spring-boot-starter-test/4.2.0/spring-boot-starter-test-4.2.0.pom": {
+           "hit": 0,
+           "miss": 1,
+           "localHit": 1
+         },
+         "/maven2/org/springframework/boot/spring-boot-starter-test/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/springframework/boot/spring-boot-starter-web/4.0.6/spring-boot-starter-web-4.0.6.pom": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/maven2/org/springframework/boot/spring-boot-starter-web/4.2.0/spring-boot-starter-web-4.2.0.pom": {
+           "hit": 0,
+           "miss": 1,
+           "localHit": 1
+         },
+         "/maven2/org/springframework/boot/spring-boot-starter-web/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         }
+       },
+       "https://repo.spring.io": {
+         "/snapshot/org/springframework/boot/spring-boot-devtools/4.3.0-SNAPSHOT/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/snapshot/org/springframework/boot/spring-boot-devtools/4.3.0-SNAPSHOT/spring-boot-devtools-4.3.0-20261215.110146-1.pom": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/snapshot/org/springframework/boot/spring-boot-devtools/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/snapshot/org/springframework/boot/spring-boot-starter-test/4.3.0-SNAPSHOT/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/snapshot/org/springframework/boot/spring-boot-starter-test/4.3.0-SNAPSHOT/spring-boot-starter-test-4.3.0-20261215.110146-1.pom": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/snapshot/org/springframework/boot/spring-boot-starter-test/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/snapshot/org/springframework/boot/spring-boot-starter-web/4.3.0-SNAPSHOT/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/snapshot/org/springframework/boot/spring-boot-starter-web/4.3.0-SNAPSHOT/spring-boot-starter-web-4.3.0-20261215.110146-1.pom": {
+           "hit": 0,
+           "miss": 1
+         },
+         "/snapshot/org/springframework/boot/spring-boot-starter-web/maven-metadata.xml": {
+           "hit": 0,
+           "miss": 1
+         }
+       }
+DEBUG: Lookup statistics (repository=meindonsa/toolbox-config)
+       "maven": {"count": 10, "avgMs": 2654, "medianMs": 3233, "maxMs": 4736, "totalMs": 26540}
+DEBUG: getReleases statistics summary (repository=meindonsa/toolbox-config)
+       "stats": {
+         "count": 18,
+         "avgMs": 1229,
+         "medianMs": 1209.345579,
+         "maxMs": 2271.553711,
+         "totalMs": 22127.500870999997
+       },
+       "datasources": {
+         "maven": {
+           "stats": {
+             "count": 18,
+             "avgMs": 1229,
+             "medianMs": 1209.345579,
+             "maxMs": 2271.553711,
+             "totalMs": 22127.500870999997
+           },
+           "registryUrls": {
+             "https://repo.spring.io/snapshot": {
+               "stats": {
+                 "count": 9,
+                 "avgMs": 1321,
+                 "medianMs": 1724.035202,
+                 "maxMs": 2271.553711,
+                 "totalMs": 11888.041909000001
+               }
+             },
+             "https://repo.maven.apache.org/maven2": {
+               "stats": {
+                 "count": 9,
+                 "avgMs": 1138,
+                 "medianMs": 1152.847941,
+                 "maxMs": 1824.596585,
+                 "totalMs": 10239.458962
+               }
+             }
+           }
+         }
+       }
+DEBUG: Cache fallback URLs (repository=meindonsa/toolbox-config)
+       "count": 0,
+       "hits": {}
+DEBUG: Git operations statistics (repository=meindonsa/toolbox-config)
+       "other": {
+         "count": 41,
+         "avgMs": 60,
+         "medianMs": 15.884288,
+         "maxMs": 1801.036544,
+         "totalMs": 2448
+       },
+       "clone": {
+         "count": 1,
+         "avgMs": 4111,
+         "medianMs": 4110.64704,
+         "maxMs": 4110.64704,
+         "totalMs": 4111
+       },
+       "checkout": {
+         "count": 13,
+         "avgMs": 21,
+         "medianMs": 20.088832,
+         "maxMs": 34.070528,
+         "totalMs": 277
+       },
+       "reset": {
+         "count": 13,
+         "avgMs": 19,
+         "medianMs": 16.471296,
+         "maxMs": 43.45344,
+         "totalMs": 243
+       }
+ INFO: Repository finished (repository=meindonsa/toolbox-config)
+       "cloned": true,
+       "durationMs": 19255,
+       "result": "done",
+       "status": "activated",
+       "enabled": true,
+       "onboarded": true,
+       "exitCode": 0
+DEBUG: Checking file package cache for expired items
+DEBUG: Cache GC: kept 52 content entries (18414 bytes), removed 0 orphaned (0 bytes) in 285ms
+DEBUG: Deleted 0 of 57 file cached entries in 321ms
