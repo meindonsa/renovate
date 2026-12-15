@@ -1,0 +1,26 @@
+name: Renovate
+
+on:
+  schedule:
+    - cron: '0 */4 * * *' # toutes les 4 heures (UTC)
+  workflow_dispatch: # bouton pour lancer à la main
+
+permissions:
+  contents: read
+
+concurrency: renovate # jamais deux passages en même temps
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lancer Renovate
+        env:
+          RENOVATE_TOKEN: ${{ secrets.DEMO_RENOVATE_TOKEN }}
+        run: |
+          docker run --rm \
+            -e RENOVATE_TOKEN \
+            -v "$PWD/config.js:/usr/src/app/config.js:ro" \
+            renovate/renovate:45
