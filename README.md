@@ -15,7 +15,7 @@ Lancer [Renovate](https://docs.renovatebot.com/) depuis sa machine, sur un dossi
 
 1. Copier `.env.example` vers `.env` et y mettre le token GitHub.
 
-2. Donner au token l'accès aux dépôts à analyser. Renovate les découvre seul (`autodiscover`), dans la limite du filtre `autodiscoverFilter` de `config.js`.
+2. Pour chaque dépôt à analyser : le sélectionner dans le token, et lui ajouter le topic `renovate` sur GitHub (roue dentée à côté de *About*). Renovate découvre seul ces dépôts (`autodiscover`), dans la limite du filtre `autodiscoverFilter` de `config.js`.
 
 3. Simuler (aucune branche ni PR créée) :
 
