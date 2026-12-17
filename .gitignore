@@ -8,3 +8,6 @@
 
 # Renovate
 renovate.log
+
+# logs
+*.txt
