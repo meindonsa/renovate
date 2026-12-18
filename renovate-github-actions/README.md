@@ -1,0 +1,92 @@
+# Manuel : Renovate avec GitHub Actions
+
+Lancer Renovate toutes les 4 heures sur les serveurs de GitHub, sans machine ni serveur à gérer.
+
+1. [Comprendre l'ensemble](#1-comprendre-lensemble)
+2. [Installer](#2-installer)
+3. [Lancer et vérifier](#3-lancer-et-vérifier)
+4. [Passer de la simulation au réel](#4-passer-de-la-simulation-au-réel)
+5. [Utilisation quotidienne](#5-utilisation-quotidienne)
+6. [Dépannage](#6-dépannage)
+7. [Sécurité](#7-sécurité)
+
+## 1. Comprendre l'ensemble
+
+À chaque passage, GitHub démarre une machine temporaire, y lance l'image `renovate/renovate` avec le `config.js` de ce dossier, puis l'arrête.
+
+| Fichier | Rôle |
+|---|---|
+| [`config.js`](config.js) | comportement de Renovate : dépôts visés, simulation ou réel |
+| [`../.github/workflows/renovate.yml`](../.github/workflows/renovate.yml) | fréquence, token et commande de lancement |
+
+Le workflow **doit rester dans `.github/workflows/`**, à la racine du dépôt : GitHub ne le détecte pas ailleurs.
+
+Ce `config.js` est indépendant de celui de la racine, qui sert aux lancements locaux avec Docker Compose.
+
+## 2. Installer
+
+1. Créer un token GitHub : les droits nécessaires sont dans le [README principal](../README.md#1-créer-le-token).
+2. Dans ce dépôt, ouvrir *Settings → Secrets and variables → Actions* et créer le secret `DEMO_RENOVATE_TOKEN` avec ce token. Le fichier `.env` n'est pas utilisé ici.
+3. Sur chaque dépôt à analyser, ajouter le topic `renovate` (roue dentée à côté de *About*).
+4. Dans `config.js`, adapter `autodiscoverFilter` au compte ou à l'organisation.
+5. Pousser les fichiers sur la **branche par défaut** : la planification ne fonctionne que sur celle-ci.
+
+## 3. Lancer et vérifier
+
+Pour lancer un passage sans attendre : onglet *Actions → Renovate → Run workflow*.
+
+Les logs sont dans ce même onglet : ouvrir le passage, puis le job `renovate` et l'étape *Lancer Renovate*. Un passage réussi contient `Repository started`, puis `Repository finished`.
+
+Par défaut, c'est une **simulation** : les lignes `DRY-RUN` décrivent ce que Renovate ferait, sans rien créer. Pour un dépôt sans `renovate.json`, elles n'annoncent que la PR de configuration.
+
+## 4. Passer de la simulation au réel
+
+1. Désactiver les autres Renovate qui visent les mêmes dépôts ([Renovate CE](../renovate-ce/MANUEL.md), [Kubernetes](../renovate-k8s/MANUEL.md)), sinon ils se gêneront sur les mêmes branches et PR.
+2. Dans `config.js`, remplacer `dryRun: 'full'` par `dryRun: null`.
+3. Pousser la modification, puis lancer un passage.
+
+Pour un dépôt sans `renovate.json`, le premier passage ouvre la PR « Configure Renovate ». Une fois mergée, les mises à jour arrivent aux passages suivants.
+
+### Valider chaque mise à jour avant sa PR
+
+Pour que Renovate liste les mises à jour dans une issue et attende un accord, ajouter à `config.js` :
+
+```js
+  extends: ['config:recommended'],
+  onboarding: false,
+  requireConfig: 'optional',
+  dependencyDashboard: { enabled: true },
+  dependencyDashboardApproval: true,
+```
+
+Les *Issues* doivent être activées sur les dépôts. Une case cochée est traitée au passage suivant, ou tout de suite avec *Run workflow*.
+
+## 5. Utilisation quotidienne
+
+- **Ajouter ou retirer un dépôt** : ajouter ou retirer le topic `renovate` (et l'accès du token, s'il est fine-grained).
+- **Changer la fréquence** : modifier `cron` dans `renovate.yml`. L'heure est en UTC, et GitHub peut démarrer un passage avec du retard.
+- **Mettre en pause** : *Actions → Renovate → ··· → Disable workflow*.
+- **Changer le token** : remplacer la valeur du secret `DEMO_RENOVATE_TOKEN`.
+
+## 6. Dépannage
+
+| Symptôme | Piste |
+|---|---|
+| Le workflow n'apparaît pas dans *Actions* | `renovate.yml` absent de la branche par défaut, ou Actions désactivées dans les réglages du dépôt |
+| `Authentication failure` ou token manquant | Secret absent, mal nommé, ou token expiré |
+| Aucun dépôt analysé | Topic `renovate` absent, `autodiscoverFilter` inadapté, ou token sans accès |
+| Aucune PR créée | Simulation encore active (`dryRun: 'full'`) |
+| Les passages planifiés se sont arrêtés | Dans un dépôt public, GitHub les désactive après 60 jours sans activité : réactiver le workflow dans *Actions* |
+| Pas assez de détails dans les logs | Ajouter `-e LOG_LEVEL=debug` à la commande `docker run` de `renovate.yml` |
+
+## 7. Sécurité
+
+- Ne jamais écrire le token dans `config.js` ou `renovate.yml`.
+- Donner au token l'accès aux seuls dépôts utiles, avec une date d'expiration.
+- Si ce dépôt est public, ses logs le sont aussi : ils peuvent révéler le nom et les dépendances de dépôts privés.
+- Dans un dépôt privé, chaque passage consomme le quota de minutes GitHub Actions.
+
+## Références
+
+- [Options globales de Renovate](https://docs.renovatebot.com/self-hosted-configuration/)
+- [Événement `schedule` de GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)

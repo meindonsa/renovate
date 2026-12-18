@@ -4,6 +4,7 @@ Lancer [Renovate](https://docs.renovatebot.com/) depuis sa machine, sur un dossi
 
 - [Démarrage rapide](#démarrage-rapide--tester-un-dépôt-github)
 - [Lancer avec GitHub Actions](#lancer-avec-github-actions)
+- [Lancer sur Kubernetes](#lancer-sur-kubernetes)
 - [Choisir son mode](#choisir-son-mode)
 - [Façons de lancer Renovate](#façons-de-lancer-renovate)
 - [Analyser un dossier local](#analyser-un-dossier-local)
@@ -37,12 +38,11 @@ Lancer [Renovate](https://docs.renovatebot.com/) depuis sa machine, sur un dossi
 
 ## Lancer avec GitHub Actions
 
-Le workflow `.github/workflows/renovate.yml` lance Renovate toutes les 4 heures avec le même `config.js`. Le fichier `.env` n'est pas utilisé : le token vient d'un secret du dépôt.
+Un workflow lance Renovate toutes les 4 heures sur les serveurs de GitHub, avec sa propre configuration : voir le [manuel GitHub Actions](renovate-github-actions/README.md).
 
-1. Dans *Settings → Secrets and variables → Actions*, créer le secret `DEMO_RENOVATE_TOKEN` avec le token GitHub comme valeur.
-2. Pour un lancement immédiat : onglet *Actions → Renovate → Run workflow*.
+## Lancer sur Kubernetes
 
-Tant que `config.js` contient `dryRun: 'full'`, le workflow ne fait que simuler.
+Un CronJob lance Renovate toutes les heures dans un cluster, pour des dépôts GitHub ou Bitbucket : voir le [manuel Kubernetes](renovate-k8s/MANUEL.md).
 
 ## Choisir son mode
 
