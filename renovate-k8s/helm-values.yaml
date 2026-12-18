@@ -1,0 +1,11 @@
+# Valeurs pour le chart officiel oci://ghcr.io/renovatebot/charts/renovate
+cronjob:
+  schedule: "0 * * * *"
+  concurrencyPolicy: Forbid
+  jobBackoffLimit: "0" # entre guillemets : le chart ignore le nombre 0
+
+renovate:
+  configIsJavaScript: true
+
+# Secret créé à l'étape 4 du manuel
+existingSecret: renovate-env

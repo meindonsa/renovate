@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: renovate
+
+resources:
+  - cronjob.yaml
+
+configMapGenerator:
+  - name: renovate-bitbucket-config
+    files:
+      - config.js
+
+generatorOptions:
+  disableNameSuffixHash: true
