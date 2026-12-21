@@ -29,7 +29,7 @@ CronJob (toutes les heures) ──> Job ──> Pod Renovate ──> GitHub (iss
 
 ### Différence avec Renovate CE
 
-| | CronJob (ce dossier) | [Renovate CE](../renovate-ce/MANUEL.md) |
+| | CronJob (ce dossier) | [Renovate CE](../renovate-ce/README.md) |
 |---|---|---|
 | Fonctionnement | démarre, analyse, s'arrête | serveur permanent |
 | Case cochée dans l'issue | traitée au passage suivant | traitée dès le webhook |
@@ -71,7 +71,7 @@ kubectl config current-context
 
 ## 3. Préparer GitHub
 
-1. Créer un token : les droits nécessaires sont dans le [README](../README.md#1-créer-le-token).
+1. Créer un token : les droits nécessaires sont dans le [README principal](../README.md#token-github).
 2. Sur chaque dépôt à suivre, activer les *Issues* et ajouter le topic `renovate` (roue dentée à côté de *About*).
 3. Dans `config.js`, adapter `autodiscoverFilter` au compte ou à l'organisation.
 
@@ -200,7 +200,7 @@ Le *Dependency Dashboard* n'existe pas sur Bitbucket. **Ne pas y activer `depend
 
 ### 9.1 Préparer Bitbucket Cloud
 
-1. Créer un [token d'API](https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/) : les scopes sont dans le [README](../README.md#bitbucket-cloud).
+1. Créer un [token d'API](https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/) : les scopes sont dans le [README principal](../README.md#bitbucket-cloud).
 2. Dans `bitbucket/config.js`, remplacer `mon-workspace/mon-repo` par les dépôts à analyser :
 
    ```js

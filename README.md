@@ -1,276 +1,134 @@
-# Renovate en local
+# Renovate : mises à jour automatiques des dépendances
 
-Lancer [Renovate](https://docs.renovatebot.com/) depuis sa machine, sur un dossier local ou sur un dépôt GitHub / Bitbucket.
+Ce dépôt réunit quatre façons de faire tourner [Renovate](https://docs.renovatebot.com/) soi-même, chacune dans son dossier avec son propre manuel.
 
-- [Démarrage rapide](#démarrage-rapide--tester-un-dépôt-github)
-- [Lancer avec GitHub Actions](#lancer-avec-github-actions)
-- [Lancer sur Kubernetes](#lancer-sur-kubernetes)
-- [Choisir son mode](#choisir-son-mode)
-- [Façons de lancer Renovate](#façons-de-lancer-renovate)
-- [Analyser un dossier local](#analyser-un-dossier-local)
-- [Projet sur GitHub](#projet-sur-github)
-- [Projet sur Bitbucket](#projet-sur-bitbucket)
-- [Dépannage](#dépannage)
+- [Qu'est-ce que Renovate ?](#quest-ce-que-renovate-)
+- [Les quatre méthodes](#les-quatre-méthodes)
+- [Comparaison détaillée](#comparaison-détaillée)
+- [Quelle méthode choisir ?](#quelle-méthode-choisir-)
+- [Accès aux plateformes](#accès-aux-plateformes)
+- [Organisation du dépôt](#organisation-du-dépôt)
 
-## Démarrage rapide : tester un dépôt GitHub
+## Qu'est-ce que Renovate ?
 
-1. Copier `.env.example` vers `.env` et y mettre le token GitHub.
+Renovate est un bot qui **repère les dépendances obsolètes** d'un dépôt et **propose leur mise à jour** sous forme de pull requests. Il gère la plupart des écosystèmes : Maven, npm, Docker, GitHub Actions, Python, Go, Terraform...
 
-2. Pour chaque dépôt à analyser : le sélectionner dans le token, et lui ajouter le topic `renovate` sur GitHub (roue dentée à côté de *About*). Renovate découvre seul ces dépôts (`autodiscover`), dans la limite du filtre `autodiscoverFilter` de `config.js`.
+### Un passage de Renovate
 
-3. Simuler (aucune branche ni PR créée) :
+1. **Connexion** : il se connecte à la plateforme (GitHub, Bitbucket...) et clone le dépôt.
+2. **Extraction** : il lit les fichiers qui déclarent des dépendances avec leur version (`pom.xml`, `package.json`, `Dockerfile`...).
+3. **Recherche** : il interroge les registres (Maven Central, npm, Docker Hub...) pour connaître les versions disponibles.
+4. **Décision** : il applique ses règles (regroupements, versions ignorées, planning, accord préalable...).
+5. **Action** : il crée une branche et une PR par mise à jour, avec les notes de version.
 
-   ```bash
-   docker compose run --rm renovate
-   ```
+Il ne merge rien tout seul, sauf si on active `automerge`. Sans fichier de dépendances reconnu, il n'a rien à proposer.
 
-   Si le dépôt n'a pas encore de `renovate.json`, la simulation n'annonce que la PR de configuration. Pour voir les mises à jour elles-mêmes :
+### Deux niveaux de configuration
 
-   ```bash
-   docker compose run --rm -e LOG_LEVEL=debug renovate --onboarding=false --require-config=optional
-   ```
+| | Rôle | Où |
+|---|---|---|
+| **Globale** | comment le bot tourne : plateforme, token, dépôts visés, simulation | le `config.js` de chaque dossier de ce dépôt |
+| **Par dépôt** | comment ce dépôt est mis à jour : regroupements, planning, `automerge` | un `renovate.json` dans le dépôt analysé |
 
-4. Lancer pour de vrai (crée des branches et des PR) :
+### Valider avant chaque PR
 
-   ```bash
-   docker compose run --rm renovate --dry-run=false
-   ```
+Avec `dependencyDashboardApproval`, Renovate liste les mises à jour dans une issue, le *Dependency Dashboard*, et ne crée une PR que lorsqu'on coche sa case. Cette issue n'existe pas sur Bitbucket Cloud.
 
-## Lancer avec GitHub Actions
+### Le point clé : un passage ou un serveur
 
-Un workflow lance Renovate toutes les 4 heures sur les serveurs de GitHub, avec sa propre configuration : voir le [manuel GitHub Actions](renovate-github-actions/README.md).
+Le Renovate open source fait **un passage, puis s'arrête**. Les trois premières méthodes ci-dessous le relancent de façons différentes. Renovate CE, l'édition de Mend, est au contraire un **serveur permanent** qui réagit aux événements de GitHub.
 
-## Lancer sur Kubernetes
+## Les quatre méthodes
 
-Un CronJob lance Renovate toutes les heures dans un cluster, pour des dépôts GitHub ou Bitbucket : voir le [manuel Kubernetes](renovate-k8s/MANUEL.md).
+| Méthode | Dossier | En une phrase |
+|---|---|---|
+| **Docker en local** | [`renovate-docker/`](renovate-docker/README.md) | Lancer Renovate à la main depuis sa machine, pour essayer ou tester une configuration |
+| **GitHub Actions** | [`renovate-github-actions/`](renovate-github-actions/README.md) | Un workflow lance Renovate toutes les 4 heures sur les serveurs de GitHub |
+| **Kubernetes** | [`renovate-k8s/`](renovate-k8s/README.md) | Un CronJob lance Renovate toutes les heures dans un cluster |
+| **Renovate CE** | [`renovate-ce/`](renovate-ce/README.md) | Un serveur Mend tourne en continu et réagit tout de suite aux webhooks |
 
-## Choisir son mode
+## Comparaison détaillée
 
-« En local » peut vouloir dire deux choses : Renovate tourne toujours sur ta machine, mais la cible change.
+| | Docker en local | GitHub Actions | Kubernetes | Renovate CE |
+|---|---|---|---|---|
+| **Où ça tourne** | ta machine | serveurs de GitHub | ton cluster | ta machine (avec ngrok) ou un VPS |
+| **Fonctionnement** | un passage par commande | un passage planifié | un passage planifié | serveur permanent |
+| **Fréquence** | à la main | toutes les 4 h | toutes les heures | toutes les heures, plus les webhooks |
+| **Case cochée dans l'issue** | traitée au prochain lancement | traitée au passage suivant | traitée au passage suivant | traitée tout de suite |
+| **Plateformes configurées ici** | GitHub, Bitbucket, dossier local | GitHub | GitHub, Bitbucket | GitHub |
+| **Authentification** | token dans `.env` | token dans un secret GitHub | token dans un Secret Kubernetes | GitHub App |
+| **Accès depuis Internet** | aucun | aucun | aucun | URL HTTPS publique pour les webhooks |
+| **Infrastructure** | Docker | aucune | un cluster et `kubectl` | Docker, plus ngrok ou un VPS avec domaine |
+| **Données conservées** | aucune | aucune | aucune | base SQLite et logs |
+| **Licence** | open source (AGPL) | open source (AGPL) | open source (AGPL) | Mend : clé publique jusqu'à 10 dépôts, gratuite au-delà sur demande |
+| **Coût** | aucun | minutes Actions si le dépôt est privé | celui du cluster | celui du VPS, le cas échéant |
+| **Accord par issue préconfiguré** | non | non, documenté en option | oui | oui |
+| **Mise en place** | quelques minutes | quelques minutes | une heure environ | la plus longue (GitHub App, webhook, HTTPS) |
 
-| Mode | Cible | Token | Écrit quelque chose ? |
-|---|---|---|---|
-| `--platform=local` | le dossier courant | facultatif | non |
-| `--platform=<plateforme> --dry-run=full` | un dépôt distant | obligatoire | non, les PR sont seulement journalisées |
-| `--platform=<plateforme>` | un dépôt distant | obligatoire | **oui, branches et PR** |
+Toutes démarrent en **simulation** : rien n'est créé sur les dépôts tant qu'on ne l'a pas changé dans la configuration.
 
-## Façons de lancer Renovate
+## Quelle méthode choisir ?
 
-Les exemples utilisent `--platform=local`. Les options sont les mêmes quelle que soit la méthode.
+- **Découvrir Renovate ou tester une configuration** : Docker en local.
+- **L'automatiser simplement pour des dépôts GitHub** : GitHub Actions.
+- **Tu as déjà un cluster, ou des dépôts sur Bitbucket** : Kubernetes.
+- **Voir les PR arriver dès qu'une case est cochée** : Renovate CE.
 
-### 1. Docker (recommandé)
+> **Une seule méthode active par dépôt.** Deux Renovate sur le même dépôt se gêneraient sur les mêmes branches, issues et PR. Tester en simulation n'importe laquelle est sans risque ; avant de passer au réel, désactiver les autres.
 
-Aucune version de Node à gérer.
+## Accès aux plateformes
 
-```bash
-docker run --rm -v "$PWD:/work:ro" -w /work -e LOG_LEVEL=debug renovate/renovate:45 --platform=local
-```
+Docker, GitHub Actions et Kubernetes s'authentifient avec un token. Renovate CE utilise une GitHub App, décrite dans [son manuel](renovate-ce/README.md#5-créer-la-github-app).
 
-Deux variantes d'image :
-
-- `renovate/renovate:45` installe les outils (npm, Poetry, Gradle...) à la demande ;
-- `renovate/renovate:45-full` les contient déjà, mais pèse plusieurs Go.
-
-### 2. npx
-
-Renovate 45 demande Node 24 (≥ 24.22.3) ou 26 (≥ 26.13.1). Cette commande fournit Node 24 sans changer la version installée :
-
-```bash
-LOG_LEVEL=debug npx --yes -p node@24 -p renovate@45 renovate --platform=local
-```
-
-### 3. Installation npm globale
-
-Avec une version de Node compatible active :
-
-```bash
-npm install -g renovate@45
-```
-
-```bash
-LOG_LEVEL=debug renovate --platform=local
-```
-
-Avec npm ou npx, les outils nécessaires aux lockfiles (pnpm, yarn, Poetry...) doivent être installés sur la machine.
-
-### 4. Docker Compose
-
-C'est la méthode configurée dans ce dépôt, avec `config.js` et `compose.yaml`. Voir le [démarrage rapide](#démarrage-rapide--tester-un-dépôt-github).
-
-### 5. Image Docker personnalisée
-
-Pour embarquer `config.js` dans l'image :
-
-```dockerfile
-FROM renovate/renovate:45
-COPY config.js /usr/src/app/config.js
-```
-
-```bash
-docker build -t renovate-local .
-```
-
-```bash
-docker run --rm --env-file .env renovate-local
-```
-
-Ne jamais copier `.env` ou un token dans l'image.
-
-## Analyser un dossier local
-
-À lancer **depuis le dossier du projet à analyser**, qu'il soit un dépôt git ou non :
-
-```bash
-docker run --rm -v "$PWD:/work:ro" -w /work -e LOG_LEVEL=debug renovate/renovate:45 --platform=local
-```
-
-Les mises à jour trouvées sont dans le bloc `packageFiles with updates`. **Sans `LOG_LEVEL=debug`, elles n'apparaissent pas.** Pour ne garder que l'essentiel :
-
-```bash
-docker run --rm -v "$PWD:/work:ro" -w /work -e LOG_LEVEL=debug renovate/renovate:45 --platform=local | grep -E '"(depName|currentValue|newValue|updateType)"'
-```
-
-Pour lister seulement les dépendances détectées, sans chercher de nouvelles versions, ajouter `--dry-run=extract`.
-
-Pour valider le `renovate.json` du projet :
-
-```bash
-docker run --rm -v "$PWD:/work:ro" -w /work renovate/renovate:45 renovate-config-validator
-```
-
-Limites de ce mode : pas de branche ni de PR, presets `local>` non résolus, `baseBranchPatterns` ignoré.
-
-## Projet sur GitHub
-
-### 1. Créer le token
+### Token GitHub
 
 | Type | Droits |
 |---|---|
 | Classique | `repo`, et `workflow` pour mettre à jour les GitHub Actions |
 | Fine-grained | *Contents*, *Pull requests*, *Issues*, *Commit statuses*, *Workflows* en lecture/écriture ; *Dependabot alerts* et *Members* (organisation) en lecture |
 
-### 2. Renseigner `.env`
-
-Copier `.env.example` vers `.env`, puis le compléter :
-
-```dotenv
-RENOVATE_PLATFORM=github
-RENOVATE_TOKEN=YOUR_TOKEN
-LOG_LEVEL=info
-```
-
-Pas de guillemets autour des valeurs : `docker run --env-file` les garderait dans la valeur.
-
-Pour GitHub Enterprise Server, ajouter `RENOVATE_ENDPOINT=https://github.example.com/api/v3/`.
-
-### 3. Simuler
-
-```bash
-docker run --rm --env-file .env renovate/renovate:45 --dry-run=full mon-compte/mon-repo
-```
-
-### 4. Lancer pour de vrai
-
-```bash
-docker run --rm --env-file .env renovate/renovate:45 mon-compte/mon-repo
-```
-
-Voir ensuite [Ce qui se passe au premier lancement](#ce-qui-se-passe-au-premier-lancement).
-
-## Projet sur Bitbucket
-
-Deux produits, deux configurations :
-
-| | Bitbucket Cloud (`bitbucket.org`) | Bitbucket Data Center / Server |
-|---|---|---|
-| `RENOVATE_PLATFORM` | `bitbucket` | `bitbucket-server` |
-| Authentification | email Atlassian + token d'API | token d'accès HTTP |
-| `RENOVATE_ENDPOINT` | inutile | obligatoire |
-| Nom du dépôt | `workspace/repo` | `PROJET/repo` |
-
-Utiliser un fichier séparé, `.env.bitbucket`, pour ne pas mélanger avec GitHub.
+Avec un token fine-grained, sélectionner les dépôts à analyser. *Dependabot alerts* permet à Renovate de traiter les failles de sécurité.
 
 ### Bitbucket Cloud
 
-1. Créer un [token d'API](https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/) avec ces scopes :
-   - `read:repository:bitbucket` et `write:repository:bitbucket`
-   - `read:pullrequest:bitbucket` et `write:pullrequest:bitbucket`
-   - `read:user:bitbucket`
-   - `read:workspace:bitbucket`
+Créer un [token d'API](https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/) avec ces scopes :
 
-2. Créer `.env.bitbucket`. Le token va dans `RENOVATE_PASSWORD`, pas dans `RENOVATE_TOKEN` :
+- `read:repository:bitbucket` et `write:repository:bitbucket`
+- `read:pullrequest:bitbucket` et `write:pullrequest:bitbucket`
+- `read:user:bitbucket`
+- `read:workspace:bitbucket`
 
-   ```dotenv
-   RENOVATE_PLATFORM=bitbucket
-   RENOVATE_USERNAME=YOUR_ATLASSIAN_EMAIL
-   RENOVATE_PASSWORD=YOUR_BITBUCKET_API_TOKEN
-   RENOVATE_GITHUB_COM_TOKEN=YOUR_GITHUB_TOKEN
-   LOG_LEVEL=info
-   ```
+Renovate s'y connecte avec l'**email Atlassian** comme identifiant et ce token comme mot de passe.
 
 ### Bitbucket Data Center / Server
 
-1. Créer un token d'accès HTTP avec un droit d'écriture sur le dépôt.
+Créer un token d'accès HTTP avec un droit d'écriture sur les dépôts. Renovate a aussi besoin de l'URL du serveur.
 
-2. Créer `.env.bitbucket` :
+### Bonnes pratiques
 
-   ```dotenv
-   RENOVATE_PLATFORM=bitbucket-server
-   RENOVATE_ENDPOINT=https://bitbucket.example.com
-   RENOVATE_TOKEN=YOUR_HTTP_ACCESS_TOKEN
-   RENOVATE_GITHUB_COM_TOKEN=YOUR_GITHUB_TOKEN
-   LOG_LEVEL=info
-   ```
+- Ne jamais committer de token : chaque méthode le garde hors du dépôt (`.env` ignoré par git, secret GitHub ou Kubernetes).
+- Donner au token l'accès aux seuls dépôts utiles, avec une date d'expiration.
+- Ne faire analyser que des dépôts de confiance : Renovate peut exécuter leurs outils de build.
 
-   Ajouter `RENOVATE_USERNAME` si le compte ne s'appelle pas `renovate-bot`.
+## Organisation du dépôt
 
-### Lancer (Cloud ou Data Center)
-
-`RENOVATE_GITHUB_COM_TOKEN` sert à récupérer les notes de version sur github.com sans atteindre la limite d'API. Un accès en lecture seule suffit.
-
-Simuler :
-
-```bash
-docker run --rm --env-file .env.bitbucket renovate/renovate:45 --dry-run=full mon-workspace/mon-repo
+```text
+.
+├── README.md                    ce fichier
+├── .github/workflows/
+│   └── renovate.yml             workflow de la méthode GitHub Actions (GitHub l'exige ici)
+├── renovate-docker/             Docker en local
+├── renovate-github-actions/     configuration du workflow
+├── renovate-k8s/                CronJob Kubernetes (et bitbucket/)
+└── renovate-ce/                 Renovate Community Edition
 ```
 
-Lancer pour de vrai :
-
-```bash
-docker run --rm --env-file .env.bitbucket renovate/renovate:45 mon-workspace/mon-repo
-```
-
-Sur Bitbucket Cloud, le *Dependency Dashboard* n'est pas disponible, car il repose sur les issues.
-
-## Ce qui se passe au premier lancement
-
-Si le dépôt n'a pas de configuration Renovate, la première exécution ouvre seulement une PR « Configure Renovate » qui ajoute `renovate.json`. Il faut la merger, **puis relancer la commande** pour obtenir les PR de mise à jour.
-
-Pour simuler directement les mises à jour sur un dépôt sans configuration :
-
-```bash
-docker run --rm --env-file .env renovate/renovate:45 --dry-run=full --onboarding=false --require-config=optional mon-compte/mon-repo
-```
-
-Renovate s'arrête à la fin de chaque exécution : il faut le relancer (à la main, par cron ou en CI) pour mettre à jour les PR.
-
-## Dépannage
-
-| Symptôme | Piste |
-|---|---|
-| Aucune mise à jour affichée en mode local | Ajouter `LOG_LEVEL=debug` |
-| Erreur d'authentification | Vérifier le token, ses droits, et l'absence de guillemets dans le fichier d'environnement |
-| Seule la PR « Configure Renovate » apparaît | Normal au premier lancement, voir ci-dessus |
-| Limite d'API GitHub atteinte | Définir `RENOVATE_GITHUB_COM_TOKEN` |
-| Moteur Node non supporté | Utiliser Docker, ou la commande npx avec `node@24` |
-
-## Sécurité
-
-- Ne jamais committer `.env` ni `.env.bitbucket` : ils sont déjà dans `.gitignore`.
-- Ne pas passer de token avec `--token=` : il resterait dans l'historique du shell.
+Chaque dossier a son `README.md` et son propre `config.js` : modifier l'un ne change pas les autres.
 
 ## Références
 
-- [Plateforme `local`](https://docs.renovatebot.com/modules/platform/local/)
-- [GitHub](https://docs.renovatebot.com/modules/platform/github/), [Bitbucket Cloud](https://docs.renovatebot.com/modules/platform/bitbucket/), [Bitbucket Data Center](https://docs.renovatebot.com/modules/platform/bitbucket-server/)
+- [Documentation de Renovate](https://docs.renovatebot.com/)
+- [Liste des gestionnaires de dépendances pris en charge](https://docs.renovatebot.com/modules/manager/)
 - [Options de `renovate.json`](https://docs.renovatebot.com/configuration-options/) et [options globales](https://docs.renovatebot.com/self-hosted-configuration/)
+- [Exemples d'auto-hébergement](https://docs.renovatebot.com/examples/self-hosting/)
+- [Renovate Community Edition](https://github.com/mend/renovate-ce-ee)

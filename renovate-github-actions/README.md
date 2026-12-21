@@ -21,11 +21,11 @@ Lancer Renovate toutes les 4 heures sur les serveurs de GitHub, sans machine ni 
 
 Le workflow **doit rester dans `.github/workflows/`**, à la racine du dépôt : GitHub ne le détecte pas ailleurs.
 
-Ce `config.js` est indépendant de celui de la racine, qui sert aux lancements locaux avec Docker Compose.
+Ce `config.js` est indépendant de ceux des autres méthodes, par exemple celui de [`renovate-docker/`](../renovate-docker/README.md) pour les lancements locaux.
 
 ## 2. Installer
 
-1. Créer un token GitHub : les droits nécessaires sont dans le [README principal](../README.md#1-créer-le-token).
+1. Créer un token GitHub : les droits nécessaires sont dans le [README principal](../README.md#token-github).
 2. Dans ce dépôt, ouvrir *Settings → Secrets and variables → Actions* et créer le secret `DEMO_RENOVATE_TOKEN` avec ce token. Le fichier `.env` n'est pas utilisé ici.
 3. Sur chaque dépôt à analyser, ajouter le topic `renovate` (roue dentée à côté de *About*).
 4. Dans `config.js`, adapter `autodiscoverFilter` au compte ou à l'organisation.
@@ -41,7 +41,7 @@ Par défaut, c'est une **simulation** : les lignes `DRY-RUN` décrivent ce que R
 
 ## 4. Passer de la simulation au réel
 
-1. Désactiver les autres Renovate qui visent les mêmes dépôts ([Renovate CE](../renovate-ce/MANUEL.md), [Kubernetes](../renovate-k8s/MANUEL.md)), sinon ils se gêneront sur les mêmes branches et PR.
+1. Désactiver les autres Renovate qui visent les mêmes dépôts ([Renovate CE](../renovate-ce/README.md), [Kubernetes](../renovate-k8s/README.md)), sinon ils se gêneront sur les mêmes branches et PR.
 2. Dans `config.js`, remplacer `dryRun: 'full'` par `dryRun: null`.
 3. Pousser la modification, puis lancer un passage.
 
