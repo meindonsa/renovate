@@ -1,6 +1,12 @@
 {$SITE_ADDRESS} {
+	# GitHub
 	handle /webhook {
 		reverse_proxy renovate-ce:8080
+	}
+	# Bitbucket Data Center (répond 502 si compose.bitbucket-server.yaml n'est pas activé)
+	handle /webhook/bitbucket {
+		rewrite * /webhook
+		reverse_proxy renovate-ce-bitbucket:8080
 	}
 	handle {
 		respond 404

@@ -1,5 +1,5 @@
-// Configuration globale du bot pour Bitbucket Pipelines.
-// Les identifiants sont dans les variables sécurisées du dépôt, jamais ici.
+// Configuration globale du bot pour Bitbucket Cloud.
+// Les identifiants sont dans .env.bitbucket, jamais ici.
 module.exports = {
   platform: 'bitbucket',
 
@@ -9,6 +9,7 @@ module.exports = {
   // Bitbucket n'a pas de Dependency Dashboard : ne pas ajouter ici
   // dependencyDashboardApproval, les PR attendraient un accord impossible à donner.
 
-  // 'full' : simulation, rien n'est créé sur Bitbucket. null : exécution réelle.
+  // Simulation par défaut : aucune branche ni PR n'est créée.
+  // Pour lancer pour de vrai : docker compose run --rm bitbucket --dry-run=false
   dryRun: 'full',
 };

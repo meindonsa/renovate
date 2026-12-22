@@ -1,4 +1,6 @@
 # Valeurs pour le chart officiel oci://ghcr.io/renovatebot/charts/renovate
+# Communes à GitHub et Bitbucket : le Secret et l'horaire de Bitbucket sont donnés
+# dans la commande helm (voir le manuel).
 cronjob:
   schedule: "0 * * * *"
   concurrencyPolicy: Forbid

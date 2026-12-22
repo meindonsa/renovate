@@ -1,16 +1,16 @@
 # Manuel : Renovate sur Kubernetes
 
-Lancer Renovate toutes les heures dans un cluster Kubernetes, avec un **CronJob**, pour des dépôts GitHub et, si besoin, [Bitbucket](#9-dépôts-sur-bitbucket).
+Lancer Renovate toutes les heures dans un cluster Kubernetes, avec un **CronJob**, pour des dépôts **GitHub**, **Bitbucket**, ou les deux.
 
 1. [Comprendre l'ensemble](#1-comprendre-lensemble)
 2. [Prérequis](#2-prérequis)
-3. [Préparer GitHub](#3-préparer-github)
+3. [Préparer GitHub et Bitbucket](#3-préparer-github-et-bitbucket)
 4. [Installer](#4-installer)
 5. [Vérifier avec un lancement manuel](#5-vérifier-avec-un-lancement-manuel)
 6. [Passer de la simulation au réel](#6-passer-de-la-simulation-au-réel)
 7. [Utilisation quotidienne](#7-utilisation-quotidienne)
 8. [Maintenance](#8-maintenance)
-9. [Dépôts sur Bitbucket](#9-dépôts-sur-bitbucket)
+9. [Bitbucket Data Center / Server](#9-bitbucket-data-center--server)
 10. [Variante Helm](#10-variante-helm)
 11. [Dépannage](#11-dépannage)
 12. [Sécurité](#12-sécurité)
@@ -20,21 +20,34 @@ Toutes les commandes se lancent depuis le dossier `renovate-k8s`.
 ## 1. Comprendre l'ensemble
 
 ```text
-CronJob (toutes les heures) ──> Job ──> Pod Renovate ──> GitHub (issues, branches, PR)
-                                          ▲      ▲
-                          ConfigMap (config.js)  Secret (token)
+CronJob renovate            (à l'heure pile) ──> Pod Renovate ──> GitHub
+CronJob renovate-bitbucket  (à la demie)     ──> Pod Renovate ──> Bitbucket
+                                                  ▲      ▲
+                                  ConfigMap (config.js)  Secret (token)
 ```
 
-À chaque passage, Renovate analyse les dépôts, met à jour l'issue *Dependency Dashboard*, crée les PR cochées dans cette issue, puis s'arrête. Rien n'est exposé sur Internet et aucune donnée n'est à sauvegarder.
+Une exécution de Renovate ne gère qu'**une seule plateforme**. Il y a donc un CronJob par plateforme, dans le même espace de noms, installés ensemble par une seule commande.
+
+| | GitHub (`github/`) | Bitbucket (`bitbucket/`) |
+|---|---|---|
+| CronJob | `renovate`, à l'heure pile | `renovate-bitbucket`, à la demie |
+| Secret | `renovate-env` | `renovate-bitbucket-env` |
+| Choix des dépôts | topic `renovate` | liste `repositories` dans `bitbucket/config.js` |
+| Accord avant les PR | case à cocher dans l'issue *Dependency Dashboard* | merge de la PR « Configure Renovate », une fois par dépôt |
+
+À chaque passage, Renovate analyse les dépôts, crée les PR autorisées, puis s'arrête. Rien n'est exposé sur Internet et aucune donnée n'est à sauvegarder.
+
+Le *Dependency Dashboard* n'existe pas sur Bitbucket. **Ne pas y activer `dependencyDashboardApproval`** : les mises à jour attendraient un accord impossible à donner.
 
 ### Différence avec Renovate CE
 
 | | CronJob (ce dossier) | [Renovate CE](../renovate-ce/README.md) |
 |---|---|---|
 | Fonctionnement | démarre, analyse, s'arrête | serveur permanent |
-| Case cochée dans l'issue | traitée au passage suivant | traitée dès le webhook |
+| Plateformes | GitHub, Bitbucket Cloud et Data Center | GitHub et Bitbucket Data Center (Cloud avec un Renovate open source à côté) |
+| Case cochée dans l'issue (GitHub) | traitée au passage suivant | traitée dès le webhook |
 | Accès depuis Internet | aucun | URL HTTPS publique |
-| Authentification | token GitHub | GitHub App |
+| Authentification | un token par plateforme | GitHub App, token Bitbucket |
 | Licence | open source (AGPL) | clé et conditions de Mend |
 
 **Une seule méthode par dépôt.** Avant de passer au réel, désactiver les autres (GitHub Actions, Renovate CE), sinon elles se gêneront sur les mêmes issues et PR.
@@ -44,12 +57,13 @@ CronJob (toutes les heures) ──> Job ──> Pod Renovate ──> GitHub (iss
 | Fichier | Rôle |
 |---|---|
 | `namespace.yaml` | espace de noms `renovate` |
-| `cronjob.yaml` | fréquence, image, ressources, droits du conteneur |
-| `config.js` | comportement de Renovate |
-| `kustomization.yaml` | assemble le tout et crée la ConfigMap depuis `config.js` |
-| `.env.example` | modèle du fichier contenant le token |
+| `kustomization.yaml` | assemble les deux plateformes |
+| `github/`, `bitbucket/` | un dossier par plateforme, avec les fichiers ci-dessous |
+| ↳ `cronjob.yaml` | fréquence, image, ressources, droits du conteneur |
+| ↳ `config.js` | comportement de Renovate |
+| ↳ `kustomization.yaml` | crée la ConfigMap depuis `config.js` |
+| ↳ `.env.example` | modèle du fichier contenant les identifiants |
 | `helm-values.yaml` | seulement pour la [variante Helm](#10-variante-helm) |
-| `bitbucket/` | second CronJob, seulement pour les [dépôts Bitbucket](#9-dépôts-sur-bitbucket) |
 
 ## 2. Prérequis
 
@@ -69,19 +83,40 @@ Vérifier le cluster visé avant d'aller plus loin :
 kubectl config current-context
 ```
 
-## 3. Préparer GitHub
+## 3. Préparer GitHub et Bitbucket
+
+Pour une seule plateforme, ne suivre que sa partie, ici et dans la suite.
+
+### GitHub
 
 1. Créer un token : les droits nécessaires sont dans le [README principal](../README.md#token-github).
 2. Sur chaque dépôt à suivre, activer les *Issues* et ajouter le topic `renovate` (roue dentée à côté de *About*).
-3. Dans `config.js`, adapter `autodiscoverFilter` au compte ou à l'organisation.
+3. Dans `github/config.js`, adapter `autodiscoverFilter` au compte ou à l'organisation.
+
+### Bitbucket Cloud
+
+1. Créer un [token d'API](https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/) : les scopes sont dans le [README principal](../README.md#bitbucket-cloud).
+2. Dans `bitbucket/config.js`, remplacer `mon-workspace/mon-repo` par les dépôts à analyser :
+
+   ```js
+   repositories: ['mon-workspace/api', 'mon-workspace/front'],
+   ```
+
+Pour Bitbucket Data Center, suivre plutôt la [section 9](#9-bitbucket-data-center--server).
 
 ## 4. Installer
 
-Créer le fichier du token, puis y remplacer `YOUR_TOKEN`, **sans guillemets** :
+Créer les fichiers d'identifiants, puis les compléter, **sans guillemets** :
 
 ```bash
-cp .env.example .env
+cp github/.env.example github/.env
 ```
+
+```bash
+cp bitbucket/.env.example bitbucket/.env
+```
+
+Pour Bitbucket, `RENOVATE_USERNAME` est l'email Atlassian et `RENOVATE_PASSWORD` le token d'API. `RENOVATE_GITHUB_COM_TOKEN` est un token GitHub en lecture seule, pour récupérer les notes de version sans atteindre la limite d'API.
 
 Créer l'espace de noms :
 
@@ -89,26 +124,38 @@ Créer l'espace de noms :
 kubectl apply -f namespace.yaml
 ```
 
-Créer le Secret à partir de `.env` :
+Créer un Secret par plateforme :
 
 ```bash
-kubectl -n renovate create secret generic renovate-env --from-env-file=.env
+kubectl -n renovate create secret generic renovate-env --from-env-file=github/.env
 ```
-
-Installer le reste :
 
 ```bash
-kubectl apply -k .
+kubectl -n renovate create secret generic renovate-bitbucket-env --from-env-file=bitbucket/.env
 ```
 
-Le CronJob démarre à la prochaine heure pile, en **simulation** : rien n'est créé sur GitHub.
+Installer les CronJobs :
+
+| Plateformes | Commande |
+|---|---|
+| les deux | `kubectl apply -k .` |
+| GitHub seul | `kubectl apply -k github` |
+| Bitbucket seul | `kubectl apply -k bitbucket` |
+
+Garder la même commande pour toutes les mises à jour suivantes. Les CronJobs démarrent à leur prochain horaire, en **simulation** : rien n'est créé sur les dépôts.
 
 ## 5. Vérifier avec un lancement manuel
 
-Lancer un passage sans attendre :
+Lancer un passage sans attendre, sur GitHub :
 
 ```bash
 kubectl -n renovate create job --from=cronjob/renovate renovate-manuel
+```
+
+Ou sur Bitbucket :
+
+```bash
+kubectl -n renovate create job --from=cronjob/renovate-bitbucket renovate-manuel
 ```
 
 Suivre son démarrage (`Ctrl+C` pour quitter). Le premier est plus long, car l'image doit être téléchargée :
@@ -125,6 +172,8 @@ kubectl -n renovate logs -f job/renovate-manuel
 
 Le résultat attendu contient `Repository started`, des lignes `DRY-RUN` et `Repository finished`.
 
+Sur Bitbucket, pour un dépôt sans `renovate.json`, la simulation n'annonce que la PR « Configure Renovate ». Pour simuler aussi les mises à jour, ajouter temporairement `onboarding: false` et `requireConfig: 'optional'` à `bitbucket/config.js`.
+
 Supprimer ce Job, pour pouvoir réutiliser son nom :
 
 ```bash
@@ -134,20 +183,22 @@ kubectl -n renovate delete job renovate-manuel
 ## 6. Passer de la simulation au réel
 
 1. Désactiver les autres Renovate qui visent les mêmes dépôts.
-2. Dans `config.js`, remplacer `dryRun: 'full'` par `dryRun: null`.
+2. Dans `github/config.js`, `bitbucket/config.js`, ou les deux, remplacer `dryRun: 'full'` par `dryRun: null`. Côté Bitbucket, retirer aussi les deux réglages temporaires.
 3. Appliquer :
 
    ```bash
    kubectl apply -k .
    ```
 
-4. Refaire un [lancement manuel](#5-vérifier-avec-un-lancement-manuel). L'issue *Dependency Dashboard* apparaît dans les dépôts.
+4. Refaire un [lancement manuel](#5-vérifier-avec-un-lancement-manuel). Sur GitHub, l'issue *Dependency Dashboard* apparaît dans les dépôts. Sur Bitbucket, Renovate ouvre la PR « Configure Renovate » ; une fois mergée, les mises à jour arrivent aux passages suivants.
 
 ## 7. Utilisation quotidienne
 
-**Valider une mise à jour** : cocher sa case dans l'issue. La PR est créée au passage suivant, ou tout de suite avec un lancement manuel. Les correctifs de sécurité n'attendent pas cet accord, si le token peut lire les alertes Dependabot.
+Les commandes ci-dessous visent GitHub. Pour Bitbucket, remplacer le CronJob `renovate` par `renovate-bitbucket`, le Secret `renovate-env` par `renovate-bitbucket-env`, et le dossier `github/` par `bitbucket/`.
 
-**Ajouter ou retirer un dépôt** : ajouter ou retirer le topic `renovate` (et l'accès du token, s'il est fine-grained).
+**Valider une mise à jour** : sur Bitbucket, merger sa PR. Sur GitHub, cocher sa case dans l'issue. La PR est créée au passage suivant, ou tout de suite avec un lancement manuel. Les correctifs de sécurité n'attendent pas cet accord, si le token peut lire les alertes Dependabot.
+
+**Ajouter ou retirer un dépôt** : sur GitHub, ajouter ou retirer le topic `renovate` (et l'accès du token, s'il est fine-grained). Sur Bitbucket, modifier `repositories` dans `bitbucket/config.js`, puis `kubectl apply -k .`.
 
 **Changer les règles ou la fréquence** : modifier `config.js`, ou `schedule` dans `cronjob.yaml`, puis `kubectl apply -k .`. L'heure est celle du cluster, souvent UTC ; pour la fixer, ajouter `timeZone: Europe/Paris` sous `schedule`.
 
@@ -167,100 +218,25 @@ kubectl -n renovate patch cronjob renovate -p '{"spec":{"suspend":true}}'
 
 ## 8. Maintenance
 
-**Mettre à jour Renovate** : changer la version de l'image dans `cronjob.yaml` ([versions disponibles](https://hub.docker.com/r/renovate/renovate/tags)), puis `kubectl apply -k .`.
+**Mettre à jour Renovate** : changer la version de l'image dans **les deux** `cronjob.yaml` ([versions disponibles](https://hub.docker.com/r/renovate/renovate/tags)), puis `kubectl apply -k .`.
 
-**Changer le token** : modifier `.env`, puis remplacer le Secret. Le passage suivant l'utilisera.
+**Changer le token** : modifier `github/.env`, puis remplacer le Secret. Le passage suivant l'utilisera.
 
 ```bash
 kubectl -n renovate delete secret renovate-env
 ```
 
 ```bash
-kubectl -n renovate create secret generic renovate-env --from-env-file=.env
+kubectl -n renovate create secret generic renovate-env --from-env-file=github/.env
 ```
 
-**Désinstaller** : supprime tout l'espace de noms `renovate`, Secret compris. Les issues et PR déjà créées restent sur GitHub.
+**Désinstaller** : supprime tout l'espace de noms `renovate`, Secret compris. Les issues et PR déjà créées restent en place.
 
 ```bash
 kubectl delete namespace renovate
 ```
 
-## 9. Dépôts sur Bitbucket
-
-Une exécution de Renovate ne gère qu'**une seule plateforme**. Pour des dépôts répartis entre GitHub et Bitbucket, le dossier `bitbucket/` ajoute donc un second CronJob, `renovate-bitbucket`, dans le même espace de noms :
-
-| | GitHub | Bitbucket |
-|---|---|---|
-| CronJob | `renovate`, à l'heure pile | `renovate-bitbucket`, à la demie |
-| Secret | `renovate-env` | `renovate-bitbucket-env` |
-| Choix des dépôts | topic `renovate` | liste `repositories` dans `bitbucket/config.js` |
-| Accord avant les PR | case à cocher dans l'issue | merge de la PR « Configure Renovate », une fois par dépôt |
-
-Le *Dependency Dashboard* n'existe pas sur Bitbucket. **Ne pas y activer `dependencyDashboardApproval`** : les mises à jour attendraient un accord impossible à donner.
-
-### 9.1 Préparer Bitbucket Cloud
-
-1. Créer un [token d'API](https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/) : les scopes sont dans le [README principal](../README.md#bitbucket-cloud).
-2. Dans `bitbucket/config.js`, remplacer `mon-workspace/mon-repo` par les dépôts à analyser :
-
-   ```js
-   repositories: ['mon-workspace/api', 'mon-workspace/front'],
-   ```
-
-Pour Bitbucket Data Center, voir d'abord [9.4](#94-bitbucket-data-center--server).
-
-### 9.2 Installer
-
-Créer le fichier des identifiants, puis le compléter, **sans guillemets** :
-
-```bash
-cp bitbucket/.env.example bitbucket/.env
-```
-
-Le token d'API va dans `RENOVATE_PASSWORD`. `RENOVATE_GITHUB_COM_TOKEN` est un token GitHub en lecture seule, pour récupérer les notes de version sans atteindre la limite d'API.
-
-Créer l'espace de noms (sans effet s'il existe déjà) :
-
-```bash
-kubectl apply -f namespace.yaml
-```
-
-Créer le Secret :
-
-```bash
-kubectl -n renovate create secret generic renovate-bitbucket-env --from-env-file=bitbucket/.env
-```
-
-Installer le CronJob :
-
-```bash
-kubectl apply -k bitbucket
-```
-
-Si tous les dépôts sont sur Bitbucket, cette section suffit : ne pas lancer `kubectl apply -k .`.
-
-### 9.3 Vérifier, puis passer au réel
-
-```bash
-kubectl -n renovate create job --from=cronjob/renovate-bitbucket renovate-bitbucket-manuel
-```
-
-```bash
-kubectl -n renovate logs -f job/renovate-bitbucket-manuel
-```
-
-Pour un dépôt sans `renovate.json`, la simulation n'annonce que la PR « Configure Renovate ». Pour simuler aussi les mises à jour, ajouter temporairement `onboarding: false` et `requireConfig: 'optional'` à `bitbucket/config.js`.
-
-Passer au réel :
-
-1. Dans `bitbucket/config.js`, mettre `dryRun: null` et retirer ces deux réglages temporaires.
-2. Appliquer avec `kubectl apply -k bitbucket`.
-3. Au passage suivant, Renovate ouvre la PR « Configure Renovate » dans chaque dépôt.
-4. Une fois cette PR mergée, les PR de mise à jour arrivent aux passages suivants.
-
-Les commandes des sections 7 et 8 s'appliquent aussi, en remplaçant `renovate` par `renovate-bitbucket` pour le CronJob et `renovate-env` par `renovate-bitbucket-env` pour le Secret (avec `bitbucket/.env`). Penser à mettre à jour l'image dans les **deux** `cronjob.yaml`.
-
-Pour retirer seulement Bitbucket :
+**Retirer une seule plateforme**, par exemple Bitbucket : commenter sa ligne dans `kustomization.yaml`, puis :
 
 ```bash
 kubectl delete -k bitbucket
@@ -270,23 +246,31 @@ kubectl delete -k bitbucket
 kubectl -n renovate delete secret renovate-bitbucket-env
 ```
 
-### 9.4 Bitbucket Data Center / Server
+## 9. Bitbucket Data Center / Server
 
-Deux changements avant l'étape 9.2 :
+Deux changements avant l'[étape 4](#4-installer) :
 
 - dans `bitbucket/config.js`, mettre `platform: 'bitbucket-server'`, ajouter `endpoint: 'https://bitbucket.example.com'` et nommer les dépôts `PROJET/repo` ;
 - dans `bitbucket/.env`, remplacer `RENOVATE_USERNAME` et `RENOVATE_PASSWORD` par `RENOVATE_TOKEN`, avec un token d'accès HTTP. Garder `RENOVATE_USERNAME` si le compte ne s'appelle pas `renovate-bot`.
 
-Le cluster doit pouvoir joindre ce serveur. Pour utiliser Cloud **et** Data Center, il faut un CronJob pour chacun : copier le dossier `bitbucket/` et changer les noms des ressources.
+Le cluster doit pouvoir joindre ce serveur. Pour utiliser Cloud **et** Data Center, il faut un CronJob pour chacun : copier le dossier `bitbucket/`, changer les noms des ressources et ajouter le nouveau dossier à `kustomization.yaml`.
 
 ## 10. Variante Helm
 
-Le [chart officiel](https://github.com/renovatebot/helm-charts) remplace `cronjob.yaml` et `kustomization.yaml`. Choisir l'un **ou** l'autre, car les deux créent des ressources du même nom.
+Le [chart officiel](https://github.com/renovatebot/helm-charts) remplace les `cronjob.yaml` et `kustomization.yaml`. Choisir l'un **ou** l'autre, car les deux créent des ressources du même nom.
 
-Créer l'espace de noms et le Secret comme à l'[étape 4](#4-installer), sans lancer `kubectl apply -k .`, puis (pour GitHub ; Bitbucket garde la [section 9](#9-dépôts-sur-bitbucket)) :
+Créer l'espace de noms et les Secrets comme à l'[étape 4](#4-installer), sans lancer `kubectl apply -k`, puis installer une fois le chart par plateforme.
+
+GitHub :
 
 ```bash
-helm upgrade --install renovate oci://ghcr.io/renovatebot/charts/renovate -n renovate -f helm-values.yaml --set-file renovate.config=config.js
+helm upgrade --install renovate oci://ghcr.io/renovatebot/charts/renovate -n renovate -f helm-values.yaml --set-file renovate.config=github/config.js
+```
+
+Bitbucket :
+
+```bash
+helm upgrade --install renovate-bitbucket oci://ghcr.io/renovatebot/charts/renovate -n renovate -f helm-values.yaml --set existingSecret=renovate-bitbucket-env --set-string 'cronjob.schedule=30 * * * *' --set-file renovate.config=bitbucket/config.js
 ```
 
 La même commande applique ensuite les changements. Par défaut, le chart ne reprend pas les limites de ressources ni les restrictions de droits de `cronjob.yaml`.
@@ -301,7 +285,7 @@ kubectl -n renovate describe pods
 
 | Symptôme | Piste |
 |---|---|
-| `CreateContainerConfigError` | Le Secret `renovate-env` n'existe pas : voir l'[étape 4](#4-installer) |
+| `CreateContainerConfigError` | Le Secret `renovate-env` ou `renovate-bitbucket-env` n'existe pas : voir l'[étape 4](#4-installer) |
 | `ImagePullBackOff` | Version d'image inexistante, ou nœud sans accès à Docker Hub |
 | Pod en `Pending` | Pas assez de mémoire ou de CPU disponible sur les nœuds |
 | `OOMKilled` | Augmenter `limits.memory` dans `cronjob.yaml` |
@@ -315,7 +299,7 @@ kubectl -n renovate describe pods
 
 ## 12. Sécurité
 
-- Ne jamais committer `.env` ni `bitbucket/.env` : le `.gitignore` du dépôt les exclut.
+- Ne jamais committer `github/.env` ni `bitbucket/.env` : le `.gitignore` du dépôt les exclut.
 - Un Secret est encodé, **pas chiffré** : limiter qui peut lire les Secrets de l'espace `renovate`.
 - Donner au token l'accès aux seuls dépôts utiles, avec une date d'expiration.
 - Ne traiter que des dépôts de confiance : Renovate peut exécuter les outils de build du projet, par exemple pour mettre à jour un wrapper Maven.

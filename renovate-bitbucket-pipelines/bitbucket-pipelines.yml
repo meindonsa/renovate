@@ -6,12 +6,25 @@ image: renovate/renovate:45
 pipelines:
   # « custom » : jamais lancé par un push, seulement à la main ou par la planification.
   custom:
-    renovate:
+    renovate-bitbucket:
       - step:
-          name: Lancer Renovate
+          name: Dépôts Bitbucket
           max-time: 60
           clone:
             depth: 1
           script:
-            - export RENOVATE_CONFIG_FILE="$BITBUCKET_CLONE_DIR/config.js"
+            - export RENOVATE_CONFIG_FILE="$BITBUCKET_CLONE_DIR/config.bitbucket.js"
+            - renovate
+
+    renovate-github:
+      - step:
+          name: Dépôts GitHub
+          max-time: 60
+          clone:
+            depth: 1
+          script:
+            - export RENOVATE_CONFIG_FILE="$BITBUCKET_CLONE_DIR/config.github.js"
+            # Les identifiants Bitbucket ne doivent pas servir pour GitHub.
+            - unset RENOVATE_USERNAME RENOVATE_PASSWORD
+            - export RENOVATE_TOKEN="$BOT_GITHUB_TOKEN"
             - renovate

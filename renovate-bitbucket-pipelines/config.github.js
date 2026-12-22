@@ -1,4 +1,5 @@
-// Configuration globale du bot. Le token est dans .env, jamais ici.
+// Configuration globale du bot pour les dépôts GitHub.
+// Le token est dans la variable sécurisée BOT_GITHUB_TOKEN, jamais ici.
 module.exports = {
   platform: 'github',
 
@@ -8,7 +9,6 @@ module.exports = {
   autodiscoverFilter: ['meindonsa/*'],
   autodiscoverTopics: ['renovate'],
 
-  // Simulation par défaut : aucune branche ni PR n'est créée.
-  // Pour lancer pour de vrai : docker compose run --rm renovate --dry-run=false
+  // 'full' : simulation, rien n'est créé sur GitHub. null : exécution réelle.
   dryRun: 'full',
 };

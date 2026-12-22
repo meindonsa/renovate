@@ -1,6 +1,6 @@
 # Manuel : Renovate Community Edition
 
-Installer un serveur Renovate qui tourne en continu pour des dépôts GitHub, **sur sa machine avec ngrok** ou **sur un VPS**.
+Installer un serveur Renovate qui tourne en continu pour des dépôts **GitHub** et **Bitbucket**, **sur sa machine avec ngrok** ou **sur un VPS**.
 
 1. [Comprendre l'ensemble](#1-comprendre-lensemble)
 2. [Prérequis](#2-prérequis)
@@ -17,8 +17,9 @@ Installer un serveur Renovate qui tourne en continu pour des dépôts GitHub, **
 13. [Maintenance](#13-maintenance)
 14. [Dépannage](#14-dépannage)
 15. [Sécurité](#15-sécurité)
+16. [Ajouter Bitbucket](#16-ajouter-bitbucket)
 
-**Parcours :** suivre les étapes 1 à 6, puis l'étape 7 **ou** 8, puis les étapes 9 et 10.
+**Parcours :** suivre les étapes 1 à 6, puis l'étape 7 **ou** 8, puis les étapes 9 et 10. Ces étapes installent GitHub ; pour Bitbucket, continuer avec l'[étape 16](#16-ajouter-bitbucket).
 
 ---
 
@@ -42,6 +43,20 @@ Le cycle, avec la configuration fournie :
 2. Tu coches une mise à jour dans l'issue.
 3. GitHub envoie un webhook, et Renovate crée la PR.
 
+### GitHub et Bitbucket
+
+Un serveur Renovate CE ne gère qu'**une seule plateforme**, et Renovate CE ne prend pas en charge Bitbucket Cloud. Chaque Bitbucket est donc un service ajouté à côté du serveur GitHub :
+
+| | GitHub | Bitbucket Data Center | Bitbucket Cloud (bitbucket.org) |
+|---|---|---|---|
+| Service | `renovate-ce` | `renovate-ce-bitbucket`, un second serveur CE | `renovate-bitbucket-cloud`, le Renovate **open source** |
+| Fichier à activer | `compose.yaml` | `compose.bitbucket-server.yaml` | `compose.bitbucket-cloud.yaml` |
+| Déclenchement | webhooks et toutes les heures | webhooks et toutes les heures | toutes les heures seulement |
+| Accord avant les PR | case à cocher dans l'issue | merge de la PR « Configure Renovate » | merge de la PR « Configure Renovate » |
+| Licence Mend | oui | oui | non |
+
+Si **tous** les dépôts sont sur Bitbucket Cloud, Renovate CE n'apporte rien : préférer [Kubernetes](../renovate-k8s/README.md) ou [Bitbucket Pipelines](../renovate-bitbucket-pipelines/README.md).
+
 ### Local ou VPS ?
 
 | | Local + ngrok | VPS |
@@ -58,8 +73,10 @@ Le cycle, avec la configuration fournie :
 | `compose.yaml` | Renovate CE et Caddy, communs aux deux modes |
 | `compose.ngrok.yaml` | ajoute ngrok |
 | `compose.vps.yaml` | ouvre les ports 80 et 443, active HTTPS |
-| `Caddyfile` | ne laisse passer que `/webhook` |
-| `config.js` | comportement de Renovate |
+| `compose.bitbucket-server.yaml`, `compose.bitbucket-cloud.yaml` | ajoutent [Bitbucket](#16-ajouter-bitbucket) |
+| `Caddyfile` | ne laisse passer que `/webhook` et `/webhook/bitbucket` |
+| `config.js` | comportement de Renovate pour GitHub |
+| `config.bitbucket-server.js`, `config.bitbucket-cloud.js` | comportement de Renovate pour Bitbucket |
 | `.env.example` | modèle des réglages et secrets |
 
 ## 2. Prérequis
@@ -439,7 +456,7 @@ Inutile de recréer l'App ni de copier la base : le serveur retrouve ses dépôt
 ### Mettre à jour Renovate CE
 
 1. Lire les [notes de version](https://github.com/mend/renovate-ce-ee/releases), surtout pour un changement de version majeure.
-2. Changer le tag de l'image dans `compose.yaml`.
+2. Changer le tag de l'image dans `compose.yaml`, et dans les fichiers `compose.bitbucket-*.yaml` utilisés.
 3. Appliquer :
 
    ```bash
@@ -494,10 +511,93 @@ Après un changement de permissions de l'App, GitHub demande d'**accepter** les 
 - Ne pas partager une sortie de `docker compose config` : elle contient les secrets en clair.
 - Tenir à jour le VPS, Docker et les images.
 
+## 16. Ajouter Bitbucket
+
+Le serveur GitHub doit déjà fonctionner. Les deux variantes peuvent être activées ensemble. Bitbucket a sa propre simulation, `BITBUCKET_DRY_RUN`, active au départ.
+
+Le *Dependency Dashboard* n'existe pas sur Bitbucket. **Ne pas y activer `dependencyDashboardApproval`** : les mises à jour attendraient un accord impossible à donner.
+
+### 16.1 Bitbucket Cloud
+
+1. Créer un token d'API : les droits sont dans le [README principal](../README.md#bitbucket-cloud).
+2. Dans `config.bitbucket-cloud.js`, remplacer `mon-workspace/mon-repo` par les dépôts à analyser.
+3. Dans `.env`, renseigner `BITBUCKET_CLOUD_EMAIL` (email Atlassian), `BITBUCKET_CLOUD_TOKEN` et, si possible, `GITHUB_COM_TOKEN`.
+4. Ajouter le fichier à la fin de `COMPOSE_FILE`, par exemple :
+
+   ```dotenv
+   COMPOSE_FILE=compose.yaml:compose.vps.yaml:compose.bitbucket-cloud.yaml
+   ```
+
+5. Démarrer :
+
+   ```bash
+   docker compose up -d
+   ```
+
+6. Lire les logs :
+
+   ```bash
+   docker compose logs -f renovate-bitbucket-cloud
+   ```
+
+Un premier passage démarre aussitôt, puis un autre une heure après la fin du précédent. Pour en lancer un sans attendre :
+
+```bash
+docker compose restart renovate-bitbucket-cloud
+```
+
+### 16.2 Bitbucket Data Center
+
+Le serveur Bitbucket et Renovate doivent pouvoir se joindre dans les deux sens.
+
+1. Dans Bitbucket, un administrateur crée un compte `renovate-bot`, **sans droit d'administration** : sinon Renovate analyserait tous les dépôts.
+2. Connecté avec ce compte, créer un token d'accès HTTP : *Project read* et *Repository write*.
+3. Donner à `renovate-bot` le droit *Repository write* sur chaque dépôt ou projet à suivre. C'est ce qui choisit les dépôts analysés.
+4. Dans `.env`, renseigner `BITBUCKET_SERVER_URL` (**avec le `/` final**), `BITBUCKET_SERVER_USER`, `BITBUCKET_SERVER_TOKEN` et, si possible, `GITHUB_COM_TOKEN`.
+5. Ajouter `:compose.bitbucket-server.yaml` à la fin de `COMPOSE_FILE`, puis démarrer et recharger Caddy :
+
+   ```bash
+   docker compose up -d
+   ```
+
+   ```bash
+   docker compose restart caddy
+   ```
+
+6. Dans chaque dépôt ou projet, *Settings → Webhooks → Create webhook* :
+
+| Champ | Valeur |
+|---|---|
+| URL | l'adresse publique suivie de `/webhook/bitbucket`, par exemple `https://renovate.example.com/webhook/bitbucket` |
+| Secret | la valeur de `WEBHOOK_SECRET` |
+| Events | *Repository* : Push, Modified ; *Pull request* : Modified |
+
+Sans webhook, les dépôts sont tout de même analysés toutes les heures. Un nouveau dépôt est détecté à la prochaine synchronisation, toutes les 4 heures par défaut.
+
+L'[API](#lancer-une-analyse-immédiatement) de ce serveur répond sur le port **8081** au lieu de 8080, avec le même `API_SECRET`.
+
+### 16.3 Passer au réel
+
+1. Vérifier dans les logs les lignes `DRY-RUN`. Pour un dépôt sans `renovate.json`, elles n'annoncent que la PR « Configure Renovate ».
+2. S'assurer qu'aucun autre Renovate ne traite ces dépôts.
+3. Dans `.env`, vider `BITBUCKET_DRY_RUN=`, puis `docker compose up -d`.
+4. Merger la PR « Configure Renovate » dans les dépôts voulus. Leurs mises à jour arrivent aux passages suivants.
+
+### 16.4 Dépannage
+
+| Symptôme | Piste |
+|---|---|
+| Cloud : `Repository has unknown error` | Regarder `statusCode` : 401, email ou token invalide ; 403, scope manquant ; 404, nom du dépôt inexact ou compte sans accès |
+| Data Center : aucun dépôt trouvé | `renovate-bot` n'a pas le droit d'écriture sur le dépôt, ou la synchronisation n'a pas encore eu lieu |
+| Data Center : tous les dépôts sont analysés | `renovate-bot` est administrateur |
+| Data Center : webhook en 404 | URL inexacte, ou Caddy pas redémarré depuis le changement du `Caddyfile` |
+| Data Center : webhook en 502 | `compose.bitbucket-server.yaml` absent de `COMPOSE_FILE`, ou serveur arrêté |
+
 ## Références
 
 - [Présentation de Renovate CE](https://github.com/mend/renovate-ce-ee/blob/main/docs/overview.md)
 - [Installation pour GitHub](https://github.com/mend/renovate-ce-ee/blob/main/docs/setup-for-github.md)
+- [Installation pour Bitbucket Data Center](https://github.com/mend/renovate-ce-ee/blob/main/docs/setup-for-bitbucket-data-center.md)
 - [Toutes les options du serveur](https://github.com/mend/renovate-ce-ee/blob/main/docs/configuration-options.md)
 - [API](https://mend.github.io/renovate-ce-ee/api.html)
 - [Options de `config.js` et `renovate.json`](https://docs.renovatebot.com/configuration-options/)

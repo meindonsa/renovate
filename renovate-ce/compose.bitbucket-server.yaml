@@ -1,0 +1,50 @@
+# Bitbucket Data Center : un second serveur Renovate CE, car un serveur ne gère qu'une plateforme.
+services:
+  init-volumes:
+    command: chown 12021:12021 /db /logs /db-bitbucket /logs-bitbucket
+    volumes:
+      - db-bitbucket:/db-bitbucket
+      - logs-bitbucket:/logs-bitbucket
+
+  renovate-ce-bitbucket:
+    image: ghcr.io/mend/renovate-ce:15.13.0
+    restart: unless-stopped
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+    environment:
+      # Licence Mend
+      MEND_RNV_ACCEPT_TOS: ${MEND_RNV_ACCEPT_TOS:?à renseigner dans .env}
+      MEND_RNV_LICENSE_KEY: ${MEND_RNV_LICENSE_KEY:?à renseigner dans .env}
+      # Bitbucket Data Center
+      MEND_RNV_PLATFORM: bitbucket-server
+      MEND_RNV_ENDPOINT: ${BITBUCKET_SERVER_URL:?à renseigner dans .env}
+      MEND_RNV_BITBUCKET_USER: ${BITBUCKET_SERVER_USER:?à renseigner dans .env}
+      MEND_RNV_BITBUCKET_PAT: ${BITBUCKET_SERVER_TOKEN:?à renseigner dans .env}
+      MEND_RNV_WEBHOOK_SECRET: ${WEBHOOK_SECRET:?à renseigner dans .env}
+      # Pour lire les notes de version sur github.com
+      GITHUB_COM_TOKEN: ${GITHUB_COM_TOKEN:-}
+      # API d'administration (joignable seulement depuis la machine elle-même)
+      MEND_RNV_API_ENABLED: "true"
+      MEND_RNV_API_ENABLE_SYSTEM: "true"
+      MEND_RNV_API_ENABLE_JOBS: "true"
+      MEND_RNV_API_SERVER_SECRET: ${API_SECRET:?à renseigner dans .env}
+      # Planification : toutes les heures, décalé de 30 min par rapport à GitHub
+      MEND_RNV_CRON_JOB_SCHEDULER_ALL: "30 * * * *"
+      # Données conservées entre deux redémarrages
+      MEND_RNV_SQLITE_FILE_PATH: /db/renovate-ce.sqlite
+      MEND_RNV_LOG_HISTORY_DIR: /logs
+      MEND_RNV_LOG_HISTORY_TTL_DAYS: "30"
+      # Moteur Renovate
+      RENOVATE_DRY_RUN: ${BITBUCKET_DRY_RUN-full}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - ./config.bitbucket-server.js:/usr/src/app/config.js:ro
+      - db-bitbucket:/db
+      - logs-bitbucket:/logs
+    ports:
+      - "127.0.0.1:8081:8080"
+
+volumes:
+  db-bitbucket:
+  logs-bitbucket:

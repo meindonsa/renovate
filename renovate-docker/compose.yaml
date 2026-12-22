@@ -1,6 +1,18 @@
+# Un service par plateforme. Chacun fait un passage, puis s'arrête :
+#   docker compose run --rm github
+#   docker compose run --rm bitbucket
+# Les profils évitent d'exiger le fichier .env d'une plateforme non utilisée.
 services:
-  renovate:
+  github:
     image: renovate/renovate:45
+    profiles: [github]
     env_file: .env
     volumes:
-      - ./config.js:/usr/src/app/config.js:ro
+      - ./config.github.js:/usr/src/app/config.js:ro
+
+  bitbucket:
+    image: renovate/renovate:45
+    profiles: [bitbucket]
+    env_file: .env.bitbucket
+    volumes:
+      - ./config.bitbucket.js:/usr/src/app/config.js:ro

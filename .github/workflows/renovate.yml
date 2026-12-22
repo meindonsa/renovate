@@ -11,7 +11,8 @@ permissions:
 concurrency: renovate # jamais deux passages en même temps
 
 jobs:
-  renovate:
+  github:
+    name: Dépôts GitHub
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,5 +23,25 @@ jobs:
         run: |
           docker run --rm \
             -e RENOVATE_TOKEN \
-            -v "$PWD/renovate-github-actions/config.js:/usr/src/app/config.js:ro" \
+            -v "$PWD/renovate-github-actions/config.github.js:/usr/src/app/config.js:ro" \
+            renovate/renovate:45
+
+  bitbucket:
+    name: Dépôts Bitbucket
+    # Inactif tant que la variable RENOVATE_BITBUCKET du dépôt ne vaut pas « true ».
+    if: vars.RENOVATE_BITBUCKET == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lancer Renovate
+        env:
+          RENOVATE_USERNAME: ${{ secrets.BITBUCKET_USERNAME }}
+          RENOVATE_PASSWORD: ${{ secrets.BITBUCKET_API_TOKEN }}
+          # Pour lire les notes de version sur github.com
+          RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.DEMO_RENOVATE_TOKEN }}
+        run: |
+          docker run --rm \
+            -e RENOVATE_USERNAME -e RENOVATE_PASSWORD -e RENOVATE_GITHUB_COM_TOKEN \
+            -v "$PWD/renovate-github-actions/config.bitbucket.js:/usr/src/app/config.js:ro" \
             renovate/renovate:45

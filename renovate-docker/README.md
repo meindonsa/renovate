@@ -19,9 +19,11 @@ Chaque commande démarre un conteneur `renovate/renovate`, qui fait un passage c
 
 | Fichier | Rôle |
 |---|---|
-| [`compose.yaml`](compose.yaml) | lance l'image Renovate avec `config.js` et `.env` |
-| [`config.js`](config.js) | comportement de Renovate : dépôts visés, simulation ou réel |
-| [`.env.example`](.env.example) | modèle du fichier contenant le token |
+| [`compose.yaml`](compose.yaml) | un service par plateforme : `github` et `bitbucket` |
+| [`config.github.js`](config.github.js), [`config.bitbucket.js`](config.bitbucket.js) | comportement de Renovate : dépôts visés, simulation ou réel |
+| [`.env.example`](.env.example), [`.env.bitbucket.example`](.env.bitbucket.example) | modèles des fichiers contenant les identifiants |
+
+Une exécution de Renovate ne gère qu'**une seule plateforme** : pour GitHub et Bitbucket, lancer les deux services l'un après l'autre.
 
 Trois modes, du plus sûr au plus engageant :
 
@@ -43,18 +45,18 @@ Trois modes, du plus sûr au plus engageant :
    cp .env.example .env
    ```
 
-3. Pour chaque dépôt à analyser : le sélectionner dans le token, et lui ajouter le topic `renovate` sur GitHub (roue dentée à côté de *About*). Renovate découvre seul ces dépôts (`autodiscover`), dans la limite du filtre `autodiscoverFilter` de `config.js`.
+3. Pour chaque dépôt à analyser : le sélectionner dans le token, et lui ajouter le topic `renovate` sur GitHub (roue dentée à côté de *About*). Renovate découvre seul ces dépôts (`autodiscover`), dans la limite du filtre `autodiscoverFilter` de `config.github.js`.
 
 4. Simuler (aucune branche ni PR créée) :
 
    ```bash
-   docker compose run --rm renovate
+   docker compose run --rm github
    ```
 
    Si le dépôt n'a pas encore de `renovate.json`, la simulation n'annonce que la PR de configuration. Pour voir les mises à jour elles-mêmes :
 
    ```bash
-   docker compose run --rm -e LOG_LEVEL=debug renovate --onboarding=false --require-config=optional
+   docker compose run --rm -e LOG_LEVEL=debug github --onboarding=false --require-config=optional
    ```
 
    Pour garder les logs dans un fichier (`renovate.log` est ignoré par git), ajouter `2>&1 | tee renovate.log` à la commande.
@@ -62,7 +64,7 @@ Trois modes, du plus sûr au plus engageant :
 5. Lancer pour de vrai (crée des branches et des PR) :
 
    ```bash
-   docker compose run --rm renovate --dry-run=false
+   docker compose run --rm github --dry-run=false
    ```
 
 Pour GitHub Enterprise Server, ajouter `RENOVATE_ENDPOINT=https://github.example.com/api/v3/` dans `.env`.
@@ -93,45 +95,46 @@ Limites de ce mode : pas de branche ni de PR, presets `local>` non résolus, `ba
 
 ## 4. Dépôts Bitbucket
 
-Les identifiants et leurs droits sont dans le [README principal](../README.md#bitbucket-cloud). Utiliser un fichier séparé, `.env.bitbucket`, pour ne pas mélanger avec GitHub.
+### Bitbucket Cloud
 
-**Bitbucket Cloud** : le token d'API va dans `RENOVATE_PASSWORD`, pas dans `RENOVATE_TOKEN`.
+1. Créer un token d'API : les droits sont dans le [README principal](../README.md#bitbucket-cloud).
 
-```dotenv
-RENOVATE_PLATFORM=bitbucket
-RENOVATE_USERNAME=YOUR_ATLASSIAN_EMAIL
-RENOVATE_PASSWORD=YOUR_BITBUCKET_API_TOKEN
-RENOVATE_GITHUB_COM_TOKEN=YOUR_GITHUB_TOKEN
-LOG_LEVEL=info
-```
+2. Créer le fichier des identifiants, puis le compléter, **sans guillemets** :
 
-**Bitbucket Data Center / Server** : ajouter `RENOVATE_USERNAME` si le compte ne s'appelle pas `renovate-bot`.
+   ```bash
+   cp .env.bitbucket.example .env.bitbucket
+   ```
 
-```dotenv
-RENOVATE_PLATFORM=bitbucket-server
-RENOVATE_ENDPOINT=https://bitbucket.example.com
-RENOVATE_TOKEN=YOUR_HTTP_ACCESS_TOKEN
-RENOVATE_GITHUB_COM_TOKEN=YOUR_GITHUB_TOKEN
-LOG_LEVEL=info
-```
+   `RENOVATE_USERNAME` est l'email Atlassian et `RENOVATE_PASSWORD` le token d'API. `RENOVATE_GITHUB_COM_TOKEN` sert à récupérer les notes de version sur github.com sans atteindre la limite d'API ; un accès en lecture seule suffit.
 
-`RENOVATE_GITHUB_COM_TOKEN` sert à récupérer les notes de version sur github.com sans atteindre la limite d'API. Un accès en lecture seule suffit.
+3. Dans `config.bitbucket.js`, remplacer `mon-workspace/mon-repo` par les dépôts à analyser.
 
-Ces commandes n'utilisent pas `config.js`, qui est réglé pour GitHub. Le dépôt est donné à la fin, sous la forme `workspace/repo` (Cloud) ou `PROJET/repo` (Data Center).
+4. Simuler :
 
-Simuler :
+   ```bash
+   docker compose run --rm bitbucket
+   ```
 
-```bash
-docker run --rm --env-file .env.bitbucket renovate/renovate:45 --dry-run=full mon-workspace/mon-repo
-```
+   Pour voir aussi les mises à jour d'un dépôt sans `renovate.json` :
 
-Lancer pour de vrai :
+   ```bash
+   docker compose run --rm -e LOG_LEVEL=debug bitbucket --onboarding=false --require-config=optional
+   ```
 
-```bash
-docker run --rm --env-file .env.bitbucket renovate/renovate:45 mon-workspace/mon-repo
-```
+5. Lancer pour de vrai :
 
-Sur Bitbucket Cloud, le *Dependency Dashboard* n'est pas disponible, car il repose sur les issues.
+   ```bash
+   docker compose run --rm bitbucket --dry-run=false
+   ```
+
+Sur Bitbucket, le *Dependency Dashboard* n'est pas disponible, car il repose sur les issues.
+
+### Bitbucket Data Center / Server
+
+Les mêmes étapes, avec ces différences :
+
+- dans `config.bitbucket.js`, mettre `platform: 'bitbucket-server'`, ajouter `endpoint: 'https://bitbucket.example.com'` et nommer les dépôts `PROJET/repo` ;
+- dans `.env.bitbucket`, remplacer `RENOVATE_USERNAME` et `RENOVATE_PASSWORD` par `RENOVATE_TOKEN`, avec un token d'accès HTTP. Garder `RENOVATE_USERNAME` si le compte ne s'appelle pas `renovate-bot`.
 
 ## 5. Autres façons de lancer Renovate
 
@@ -174,11 +177,11 @@ Avec npm ou npx, les outils nécessaires aux lockfiles (pnpm, yarn, Poetry...) d
 
 ### Image Docker personnalisée
 
-Pour embarquer `config.js` dans l'image :
+Pour embarquer la configuration dans l'image :
 
 ```dockerfile
 FROM renovate/renovate:45
-COPY config.js /usr/src/app/config.js
+COPY config.github.js /usr/src/app/config.js
 ```
 
 ```bash
@@ -195,17 +198,18 @@ Ne jamais copier `.env` ou un token dans l'image.
 
 Si le dépôt n'a pas de configuration Renovate, la première exécution ouvre seulement une PR « Configure Renovate » qui ajoute `renovate.json`. Il faut la merger, **puis relancer la commande** pour obtenir les PR de mise à jour.
 
-Renovate s'arrête à la fin de chaque exécution. Pour qu'il repasse régulièrement, utiliser plutôt [GitHub Actions](../renovate-github-actions/README.md), [Kubernetes](../renovate-k8s/README.md) ou [Renovate CE](../renovate-ce/README.md).
+Renovate s'arrête à la fin de chaque exécution. Pour qu'il repasse régulièrement, utiliser plutôt [GitHub Actions](../renovate-github-actions/README.md), [Bitbucket Pipelines](../renovate-bitbucket-pipelines/README.md), [Kubernetes](../renovate-k8s/README.md) ou [Renovate CE](../renovate-ce/README.md).
 
 ## 7. Dépannage
 
 | Symptôme | Piste |
 |---|---|
-| `env file ... .env not found` | Le fichier `.env` doit se trouver dans ce dossier, à côté de `compose.yaml` |
+| `env file ... not found` | Le fichier `.env` (GitHub) ou `.env.bitbucket` doit se trouver dans ce dossier, à côté de `compose.yaml` |
 | Aucune mise à jour affichée en mode local | Ajouter `LOG_LEVEL=debug` |
 | Erreur d'authentification | Vérifier le token, ses droits, et l'absence de guillemets dans le fichier d'environnement |
 | Seule la PR « Configure Renovate » apparaît | Normal au premier lancement, voir ci-dessus |
-| Aucun dépôt analysé | Topic `renovate` absent, `autodiscoverFilter` inadapté, ou token sans accès |
+| Bitbucket : `Repository has unknown error` | Regarder `statusCode` : 401, email ou token invalide ; 403, scope manquant ; 404, nom du dépôt inexact ou compte sans accès |
+| Aucun dépôt GitHub analysé | Topic `renovate` absent, `autodiscoverFilter` inadapté, ou token sans accès |
 | Limite d'API GitHub atteinte | Définir `RENOVATE_GITHUB_COM_TOKEN` |
 | Moteur Node non supporté | Utiliser Docker, ou la commande npx avec `node@24` |
 
