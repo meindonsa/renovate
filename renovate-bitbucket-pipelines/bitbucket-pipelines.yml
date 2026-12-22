@@ -1,0 +1,17 @@
+# À placer à la racine du dépôt Bitbucket qui héberge le bot.
+# Identifiants : variables sécurisées du dépôt (Repository settings > Pipelines > Repository variables).
+# Fréquence : Pipelines > Schedules, elle ne se règle pas dans ce fichier.
+image: renovate/renovate:45
+
+pipelines:
+  # « custom » : jamais lancé par un push, seulement à la main ou par la planification.
+  custom:
+    renovate:
+      - step:
+          name: Lancer Renovate
+          max-time: 60
+          clone:
+            depth: 1
+          script:
+            - export RENOVATE_CONFIG_FILE="$BITBUCKET_CLONE_DIR/config.js"
+            - renovate
